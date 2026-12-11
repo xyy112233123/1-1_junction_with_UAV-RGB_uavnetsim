@@ -1,0 +1,3 @@
+run,frames,truth_vehicle_frames,detection_vehicle_frames,recall,precision,position_mean,position_p95,lane_agreement,speed_mae,acceleration_mae,confirmed_identity_errors,false_clear_leader_cases,external_lane_centerline_coverage,render_wall_seconds,passed
+integration_01/turn_seed01_B_rep1,180,1526,1526,1.0,1.0,0.4391869542682073,0.6413590127646521,0.9909596662030598,0.7513011493698399,0.3343453965099642,0,0,True,58.32743256201502,True
+integration_01/turn_seed01_D_rep1,180,1526,1526,1.0,1.0,0.4395770167403044,0.6413076208657947,0.9909659485753995,0.751776351986689,0.33520857796610964,0,0,True,58.353023704490624,True

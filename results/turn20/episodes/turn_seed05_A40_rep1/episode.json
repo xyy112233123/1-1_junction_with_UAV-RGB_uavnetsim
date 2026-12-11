@@ -1,0 +1,132 @@
+{
+  "group": "A40",
+  "seeds": {
+    "sumo": 130100005,
+    "lane": 130200005,
+    "tl_action": 130300005,
+    "cav_action": 130400005,
+    "radio": 130500005
+  },
+  "arrived": 70,
+  "expected": 70,
+  "complete": true,
+  "missing_ids": [],
+  "collisions": 0,
+  "teleports": 0,
+  "executions": 0,
+  "cav_calls": 0,
+  "tl_calls": 0,
+  "grants": 0,
+  "releases": 0,
+  "fallbacks": {
+    "delivered_revoke": 3
+  },
+  "wall_seconds": 404.69534289301373,
+  "step_length": 0.01,
+  "one_way_delay_ms": null,
+  "policy_sampling": "stochastic",
+  "observation_backend": "TransSimHub_rendered_RGB_palette_detector_tracker",
+  "authorization_s": 2,
+  "vehicle_obs_s": 1.7,
+  "counts_s": 2,
+  "signal_s": 1.7,
+  "yellow_starts": [
+    40.0,
+    83.0,
+    126.0,
+    169.0,
+    212.0,
+    255.0,
+    298.0,
+    341.0,
+    384.0,
+    427.0,
+    470.0,
+    513.0,
+    556.0,
+    599.0,
+    642.0,
+    685.0
+  ],
+  "native_sha": "7b39fe78f8d117ccceeae4a527ddec3d00d306fc9fb155eb0d982a085e6da744",
+  "accel": 3,
+  "decel": 3,
+  "emergencyDecel": 4.5,
+  "speedMode": 25,
+  "high_frequency_execution_log": "execution.jsonl.gz",
+  "end": 720,
+  "TT": 59.523714285714284,
+  "P95": 88.258,
+  "delay": 17.97664761904762,
+  "timeLoss": 15.91214285714286,
+  "waitingTime": 8.701571428571429,
+  "route_km": 43.62442,
+  "fuel_L_per_100km": 11.087936504509742,
+  "co2_g_per_km": 257.94006736233985,
+  "ttc_original_directed_le3": 118,
+  "ttc_original_directed_lt3": 114,
+  "ttc_deduplicated_events": 20,
+  "ttc_exposure_seconds": 54.4,
+  "ttc_hf_directed_samples": 10880,
+  "ttc_offgrid_samples": 10762,
+  "ttc_pair_ticks": 5440,
+  "ttc_exposure_per_vehicle_km": 1.2470079831433862,
+  "rgb_render_wall_seconds": 213.79307997168507,
+  "identity": "prior_delivered_ID_GNSS_beacons_3confirm_controllable_approach_only",
+  "camera": [
+    300,
+    300,
+    450
+  ],
+  "communication_backend": "UavNetSim.ExternalSession",
+  "radio_seed": 130500005,
+  "radio_summary": {
+    "backend": "UavNetSim.ExternalSession",
+    "sent": 4944,
+    "delivered": 4942,
+    "failed": 2,
+    "pending": 0,
+    "delivery_ratio": 0.9995954692556634,
+    "by_kind": {
+      "TL_FRAME": {
+        "delivered": 720,
+        "failed": 0
+      },
+      "BEACON": {
+        "delivered": 4139,
+        "failed": 2
+      },
+      "CAV_FRAME": {
+        "delivered": 42,
+        "failed": 0
+      },
+      "SIGNAL": {
+        "delivered": 38,
+        "failed": 0
+      },
+      "REVOKE": {
+        "delivered": 3,
+        "failed": 0
+      }
+    },
+    "latency_mean_s": 0.004134761634965548,
+    "latency_p95_s": 0.008726000000022792,
+    "application_quantization_s": 0.01,
+    "added_fixed_delay_s": 0,
+    "channel_mode": "a2a",
+    "routing": "Greedy",
+    "mac": "CSMA_CA",
+    "tx_power_w": 0.1
+  },
+  "decision_timing": "once_per_1Hz_source_epoch_after_real_delivery",
+  "radio_config_sha": "61c9f1106b72bd5bd9890cd2f57ff1ed4154ed49d4fed15da5f6fee44af4923c",
+  "scenario": "turn",
+  "seed_index": 4,
+  "replica": 1,
+  "checkpoint": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_2lane70_joint_resume_r80_20261210_01/replica_1/R80.pkl",
+  "checkpoint_sha": "4bb56e2e0d364fa80386b46df2f4d7f548a7325b11c736306c3e84afacbb86ca",
+  "demand_path": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/demands/turn_seed05.csv",
+  "demand_sha": "b262fcf5cd664ed756a3c00c99d868dab70af7539c5f1cc66ca2c1437132437e",
+  "network_sha": "72a1365ad1224887c1c628eaeae462e0272bc23bd227bcd2428b5ffa87d27661",
+  "frozen_variables_unchanged": true
+}

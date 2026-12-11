@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "raw_episodes_recalculated": 80,
+  "paired_intervals_rechecked": true,
+  "reference_values_compared": 960,
+  "reference_mismatches": 0,
+  "gzip_roundtrips_verified": 480,
+  "network_and_checkpoint_hashes_match": true,
+  "extra_simulations": 0,
+  "extra_training": 0,
+  "policy_engine_link_identical": true,
+  "radio_portability_difference": "Only radio Python executable path changed to existing COTV_RADIO_PYTHON/.runtime mechanism; execution code otherwise identical"
+}

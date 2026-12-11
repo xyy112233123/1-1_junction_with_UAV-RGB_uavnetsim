@@ -1,0 +1,11 @@
+***Starting server on port 47427 ***
+Loading net-file from '/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/assets_01/network.net.xml' ... done (0ms).
+Loading done.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.geo'. Using default of '0'.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.write-positions'. Using default of '0'.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.write-positions'. Using default of '0'.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.exclude-conflict-types'. Using default of ''.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.mdrac.prt'. Using default of '1.00'.
+Simulation version 1.18.0 started with time: 0.00.
+Simulation ended at time: 720.00
+Reason: TraCI requested termination.

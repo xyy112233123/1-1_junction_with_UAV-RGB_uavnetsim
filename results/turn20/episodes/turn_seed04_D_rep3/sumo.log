@@ -1,0 +1,12 @@
+***Starting server on port 48747 ***
+Loading net-file from '/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/assets_01/network.net.xml' ... done (1ms).
+Loading done.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.geo'. Using default of '0'.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.write-positions'. Using default of '0'.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.write-positions'. Using default of '0'.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.exclude-conflict-types'. Using default of ''.
+Vehicle 'SN_000' does not supply vehicle parameter 'device.ssm.mdrac.prt'. Using default of '1.00'.
+Simulation version 1.18.0 started with time: 0.00.
+Warning: Vehicle 'EW_010' performs emergency braking on lane 'top0_1_0' with decel=4.50, wished=3.00, severity=1.00, time=266.01.
+Simulation ended at time: 720.00
+Reason: TraCI requested termination.

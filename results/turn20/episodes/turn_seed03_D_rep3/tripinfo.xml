@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 09:46:06 by Eclipse SUMO sumo Version 1.18.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/assets_01/network.net.xml"/>
+        <route-files value="/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/uavnetsim/turn_seed03_D_rep3/routes.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/uavnetsim/turn_seed03_D_rep3/tripinfo.xml"/>
+        <tripinfo-output.write-unfinished value="false"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="720"/>
+        <step-length value="0.01"/>
+    </time>
+
+    <processing>
+        <collision.action value="warn"/>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <log value="/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/uavnetsim/turn_seed03_D_rep3/sumo.log"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <emissions>
+        <device.emissions.probability value="1"/>
+    </emissions>
+
+    <traci_server>
+        <remote-port value="36351"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="130100003"/>
+    </random_number>
+
+</configuration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="WE_000" depart="1.00" departLane="bot0_0_0" departPos="5.10" departSpeed="14.10" departDelay="0.00" arrival="43.59" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.59" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.81" rerouteNo="0" devices="tripinfo_WE_000 emissions_WE_000 ssm_WE_000" vType="veh" speedFactor="1.12" vaporized="">
+        <emissions CO_abs="152.445441" CO2_abs="104927.813713" HC_abs="1.625188" PMx_abs="0.726713" NOx_abs="32.495405" fuel_abs="33467.512701" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_000" depart="1.00" departLane="right0_0_0" departPos="5.10" departSpeed="14.42" departDelay="0.00" arrival="47.41" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="46.41" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.63" rerouteNo="0" devices="tripinfo_SN_000 emissions_SN_000 ssm_SN_000" vType="veh" speedFactor="1.13" vaporized="">
+        <emissions CO_abs="740.838823" CO2_abs="122762.944565" HC_abs="5.022878" PMx_abs="1.326941" NOx_abs="42.354696" fuel_abs="39155.980662" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_001" depart="16.00" departLane="bot0_0_1" departPos="5.10" departSpeed="14.46" departDelay="0.00" arrival="58.57" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.57" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.79" rerouteNo="0" devices="tripinfo_WE_001 emissions_WE_001 ssm_WE_001" vType="veh" speedFactor="1.11" vaporized="">
+        <emissions CO_abs="132.014271" CO2_abs="103546.282036" HC_abs="1.462238" PMx_abs="0.693049" NOx_abs="31.862148" fuel_abs="33026.875227" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_001" depart="31.00" departLane="right0_0_1" departPos="5.10" departSpeed="3.57" departDelay="0.00" arrival="74.85" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="43.85" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.07" rerouteNo="0" devices="tripinfo_SN_001 emissions_SN_001 ssm_SN_001" vType="veh" speedFactor="1.13" vaporized="">
+        <emissions CO_abs="681.714432" CO2_abs="133059.584697" HC_abs="4.636759" PMx_abs="1.314670" NOx_abs="44.834552" fuel_abs="42440.201661" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_002" depart="31.00" departLane="bot0_0_1" departPos="5.10" departSpeed="11.00" departDelay="0.00" arrival="78.56" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.56" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.79" rerouteNo="0" devices="tripinfo_WE_002 emissions_WE_002 ssm_WE_002" vType="veh" speedFactor="1.02" vaporized="">
+        <emissions CO_abs="1003.692522" CO2_abs="132913.957678" HC_abs="6.504711" PMx_abs="1.565635" NOx_abs="46.911157" fuel_abs="42393.667572" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_000" depart="45.00" departLane="left1_0_1" departPos="5.10" departSpeed="9.85" departDelay="0.00" arrival="91.16" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="46.16" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.38" rerouteNo="0" devices="tripinfo_NS_000 emissions_NS_000 ssm_NS_000" vType="veh" speedFactor="1.02" vaporized="">
+        <emissions CO_abs="951.324889" CO2_abs="133480.142274" HC_abs="6.264087" PMx_abs="1.571048" NOx_abs="47.098838" fuel_abs="42574.221259" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_001" depart="57.50" departLane="left1_0_0" departPos="5.10" departSpeed="9.08" departDelay="0.00" arrival="100.21" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.71" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.93" rerouteNo="0" devices="tripinfo_NS_001 emissions_NS_001 ssm_NS_001" vType="veh" speedFactor="1.00" vaporized="">
+        <emissions CO_abs="353.362751" CO2_abs="121801.117431" HC_abs="2.825303" PMx_abs="1.039217" NOx_abs="39.574282" fuel_abs="38849.277322" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_002" depart="61.00" departLane="right0_0_0" departPos="5.10" departSpeed="9.30" departDelay="0.00" arrival="103.47" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.47" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.70" rerouteNo="0" devices="tripinfo_SN_002 emissions_SN_002 ssm_SN_002" vType="veh" speedFactor="1.04" vaporized="">
+        <emissions CO_abs="342.308385" CO2_abs="121020.875821" HC_abs="2.705643" PMx_abs="1.027713" NOx_abs="39.220312" fuel_abs="38600.411381" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_003" depart="46.00" departLane="bot0_0_1" departPos="5.10" departSpeed="12.24" departDelay="0.00" arrival="114.71" arrivalLane="right1_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="68.71" routeLength="623.13" waitingTime="16.85" waitingCount="26" stopTime="0.00" timeLoss="26.72" rerouteNo="0" devices="tripinfo_WE_003 emissions_WE_003 ssm_WE_003" vType="veh" speedFactor="1.09" vaporized="">
+        <emissions CO_abs="4165.720938" CO2_abs="180438.345060" HC_abs="22.012062" PMx_abs="2.768848" NOx_abs="68.835126" fuel_abs="57552.894310" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_000" depart="60.00" departLane="top0_1_1" departPos="5.10" departSpeed="12.61" departDelay="0.00" arrival="117.07" arrivalLane="left0_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="57.07" routeLength="623.13" waitingTime="2.86" waitingCount="27" stopTime="0.00" timeLoss="15.03" rerouteNo="0" devices="tripinfo_EW_000 emissions_EW_000 ssm_EW_000" vType="veh" speedFactor="1.07" vaporized="">
+        <emissions CO_abs="1974.637538" CO2_abs="145044.486124" HC_abs="11.205541" PMx_abs="1.889717" NOx_abs="52.689683" fuel_abs="46263.124134" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_004" depart="61.00" departLane="bot0_0_1" departPos="5.10" departSpeed="10.49" departDelay="0.00" arrival="119.50" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="11.61" duration="58.50" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.53" rerouteNo="0" devices="tripinfo_WE_004 emissions_WE_004 ssm_WE_004" vType="veh" speedFactor="0.77" vaporized="">
+        <emissions CO_abs="957.808836" CO2_abs="130250.955620" HC_abs="7.234560" PMx_abs="1.091097" NOx_abs="44.414464" fuel_abs="41544.860465" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_001" depart="78.75" departLane="top0_1_1" departPos="5.10" departSpeed="9.43" departDelay="0.00" arrival="121.46" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.71" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.93" rerouteNo="0" devices="tripinfo_EW_001 emissions_EW_001 ssm_EW_001" vType="veh" speedFactor="1.04" vaporized="">
+        <emissions CO_abs="341.327065" CO2_abs="120928.898389" HC_abs="2.768741" PMx_abs="1.016197" NOx_abs="39.161197" fuel_abs="38571.084968" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_005" depart="76.00" departLane="bot0_0_0" departPos="5.10" departSpeed="11.59" departDelay="0.00" arrival="122.32" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="14.89" duration="46.32" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.34" rerouteNo="0" devices="tripinfo_WE_005 emissions_WE_005 ssm_WE_005" vType="veh" speedFactor="0.99" vaporized="">
+        <emissions CO_abs="900.674678" CO2_abs="127506.366529" HC_abs="5.943289" PMx_abs="1.439212" NOx_abs="44.621542" fuel_abs="40668.925519" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_006" depart="91.00" departLane="bot0_0_1" departPos="5.10" departSpeed="7.98" departDelay="0.00" arrival="133.95" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.95" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.17" rerouteNo="0" devices="tripinfo_WE_006 emissions_WE_006 ssm_WE_006" vType="veh" speedFactor="1.09" vaporized="">
+        <emissions CO_abs="464.448680" CO2_abs="124587.729794" HC_abs="3.526791" PMx_abs="1.124093" NOx_abs="40.876184" fuel_abs="39738.071719" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_003" depart="82.50" departLane="left1_0_1" departPos="5.10" departSpeed="8.62" departDelay="0.00" arrival="139.01" arrivalLane="left0_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="56.51" routeLength="626.70" waitingTime="4.86" waitingCount="27" stopTime="0.00" timeLoss="14.73" rerouteNo="0" devices="tripinfo_NS_003 emissions_NS_003 ssm_NS_003" vType="veh" speedFactor="1.09" vaporized="">
+        <emissions CO_abs="2338.364278" CO2_abs="158725.512514" HC_abs="13.204795" PMx_abs="2.212786" NOx_abs="58.862106" fuel_abs="50626.746389" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_002" depart="70.00" departLane="left1_0_1" departPos="5.10" departSpeed="12.12" departDelay="0.00" arrival="139.35" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="14.74" duration="69.35" routeLength="626.70" waitingTime="17.75" waitingCount="27" stopTime="0.00" timeLoss="26.84" rerouteNo="0" devices="tripinfo_NS_002 emissions_NS_002 ssm_NS_002" vType="veh" speedFactor="0.98" vaporized="">
+        <emissions CO_abs="4251.662483" CO2_abs="185238.474443" HC_abs="22.584531" PMx_abs="2.828070" NOx_abs="70.551431" fuel_abs="59083.962316" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_003" depart="91.00" departLane="right0_0_1" departPos="5.10" departSpeed="12.10" departDelay="0.00" arrival="139.69" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="13.95" duration="48.69" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.76" rerouteNo="0" devices="tripinfo_SN_003 emissions_SN_003 ssm_SN_003" vType="veh" speedFactor="0.93" vaporized="">
+        <emissions CO_abs="683.595496" CO2_abs="123496.067006" HC_abs="4.972778" PMx_abs="1.196901" NOx_abs="42.033881" fuel_abs="39389.943564" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_004" depart="95.00" departLane="left1_0_1" departPos="5.10" departSpeed="11.38" departDelay="0.00" arrival="142.27" arrivalLane="bot0_1_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.27" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.27" rerouteNo="0" devices="tripinfo_NS_004 emissions_NS_004 ssm_NS_004" vType="veh" speedFactor="1.09" vaporized="">
+        <emissions CO_abs="906.632419" CO2_abs="127419.076230" HC_abs="5.981027" PMx_abs="1.474749" NOx_abs="44.777165" fuel_abs="40641.050936" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_002" depart="97.50" departLane="top0_1_1" departPos="5.10" departSpeed="11.89" departDelay="0.00" arrival="147.97" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="50.47" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.70" rerouteNo="0" devices="tripinfo_EW_002 emissions_EW_002 ssm_EW_002" vType="veh" speedFactor="1.02" vaporized="">
+        <emissions CO_abs="1251.083622" CO2_abs="135836.446172" HC_abs="7.800131" PMx_abs="1.696829" NOx_abs="48.815360" fuel_abs="43325.876765" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_007" depart="106.00" departLane="bot0_0_1" departPos="5.10" departSpeed="10.70" departDelay="0.00" arrival="152.84" arrivalLane="right1_0_1" arrivalPos="300.00" arrivalSpeed="14.84" duration="46.84" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.17" rerouteNo="0" devices="tripinfo_WE_007 emissions_WE_007 ssm_WE_007" vType="veh" speedFactor="0.99" vaporized="">
+        <emissions CO_abs="895.359421" CO2_abs="129452.645928" HC_abs="5.970167" PMx_abs="1.471455" NOx_abs="45.400558" fuel_abs="41289.681825" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_005" depart="107.50" departLane="left1_0_0" departPos="5.10" departSpeed="2.08" departDelay="0.00" arrival="157.12" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="14.37" duration="49.62" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.01" rerouteNo="0" devices="tripinfo_NS_005 emissions_NS_005 ssm_NS_005" vType="veh" speedFactor="0.96" vaporized="">
+        <emissions CO_abs="1328.795340" CO2_abs="147332.651783" HC_abs="8.565377" PMx_abs="1.855931" NOx_abs="53.383135" fuel_abs="46992.616000" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_006" depart="120.00" departLane="left1_0_0" departPos="5.10" departSpeed="2.99" departDelay="0.00" arrival="164.10" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="44.10" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.32" rerouteNo="0" devices="tripinfo_NS_006 emissions_NS_006 ssm_NS_006" vType="veh" speedFactor="1.17" vaporized="">
+        <emissions CO_abs="684.879136" CO2_abs="133964.743468" HC_abs="4.705545" PMx_abs="1.330640" NOx_abs="45.250302" fuel_abs="42728.913431" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_008" depart="121.00" departLane="bot0_0_0" departPos="5.10" departSpeed="7.59" departDelay="0.00" arrival="168.39" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.39" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.62" rerouteNo="0" devices="tripinfo_WE_008 emissions_WE_008 ssm_WE_008" vType="veh" speedFactor="1.07" vaporized="">
+        <emissions CO_abs="1163.263739" CO2_abs="141017.444596" HC_abs="7.484123" PMx_abs="1.766933" NOx_abs="50.693722" fuel_abs="44978.262395" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_003" depart="116.25" departLane="top0_1_0" departPos="5.10" departSpeed="13.02" departDelay="0.00" arrival="169.24" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="14.82" duration="52.99" routeLength="626.70" waitingTime="1.81" waitingCount="4" stopTime="0.00" timeLoss="10.71" rerouteNo="0" devices="tripinfo_EW_003 emissions_EW_003 ssm_EW_003" vType="veh" speedFactor="0.99" vaporized="">
+        <emissions CO_abs="1497.007686" CO2_abs="134308.830312" HC_abs="8.912155" PMx_abs="1.680317" NOx_abs="48.347759" fuel_abs="42838.795357" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_007" depart="132.50" departLane="left1_0_1" departPos="5.10" departSpeed="0.58" departDelay="0.00" arrival="177.44" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="44.94" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.16" rerouteNo="0" devices="tripinfo_NS_007 emissions_NS_007 ssm_NS_007" vType="veh" speedFactor="1.08" vaporized="">
+        <emissions CO_abs="903.253694" CO2_abs="135729.401319" HC_abs="5.827047" PMx_abs="1.444969" NOx_abs="46.544171" fuel_abs="43291.766624" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_004" depart="121.00" departLane="right0_0_0" departPos="5.10" departSpeed="0.75" departDelay="0.00" arrival="179.11" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="12.94" duration="58.11" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.69" rerouteNo="0" devices="tripinfo_SN_004 emissions_SN_004 ssm_SN_004" vType="veh" speedFactor="0.86" vaporized="">
+        <emissions CO_abs="1664.472036" CO2_abs="155031.809832" HC_abs="10.930132" PMx_abs="1.879310" NOx_abs="56.559998" fuel_abs="49448.617376" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_004" depart="135.00" departLane="top0_1_1" departPos="5.10" departSpeed="9.39" departDelay="0.00" arrival="184.00" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="14.83" duration="49.00" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.73" rerouteNo="0" devices="tripinfo_EW_004 emissions_EW_004 ssm_EW_004" vType="veh" speedFactor="0.99" vaporized="">
+        <emissions CO_abs="1119.515436" CO2_abs="135659.726261" HC_abs="7.327836" PMx_abs="1.720824" NOx_abs="49.142492" fuel_abs="43269.399443" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_009" depart="136.00" departLane="bot0_0_1" departPos="5.10" departSpeed="10.06" departDelay="0.00" arrival="189.39" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="13.38" duration="53.39" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.09" rerouteNo="0" devices="tripinfo_WE_009 emissions_WE_009 ssm_WE_009" vType="veh" speedFactor="0.89" vaporized="">
+        <emissions CO_abs="991.858509" CO2_abs="132222.735192" HC_abs="6.909101" PMx_abs="1.378982" NOx_abs="46.234861" fuel_abs="42173.446621" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_008" depart="145.00" departLane="left1_0_1" departPos="5.10" departSpeed="12.61" departDelay="0.00" arrival="190.02" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="45.02" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.24" rerouteNo="0" devices="tripinfo_NS_008 emissions_NS_008 ssm_NS_008" vType="veh" speedFactor="1.17" vaporized="">
+        <emissions CO_abs="678.929350" CO2_abs="121759.505031" HC_abs="4.838747" PMx_abs="1.335558" NOx_abs="41.902076" fuel_abs="38835.897598" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_005" depart="151.00" departLane="right0_0_1" departPos="5.10" departSpeed="2.79" departDelay="0.00" arrival="197.46" arrivalLane="top0_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="46.46" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.46" rerouteNo="0" devices="tripinfo_SN_005 emissions_SN_005 ssm_SN_005" vType="veh" speedFactor="1.09" vaporized="">
+        <emissions CO_abs="1162.411367" CO2_abs="141364.481379" HC_abs="7.491420" PMx_abs="1.759711" NOx_abs="50.836810" fuel_abs="45088.970139" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_005" depart="153.75" departLane="top0_1_0" departPos="5.10" departSpeed="7.07" departDelay="0.00" arrival="201.44" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.69" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.91" rerouteNo="0" devices="tripinfo_EW_005 emissions_EW_005 ssm_EW_005" vType="veh" speedFactor="1.05" vaporized="">
+        <emissions CO_abs="1192.972474" CO2_abs="142486.181605" HC_abs="7.698973" PMx_abs="1.801842" NOx_abs="51.385825" fuel_abs="45446.722897" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_010" depart="151.00" departLane="bot0_0_1" departPos="5.10" departSpeed="5.58" departDelay="0.00" arrival="204.76" arrivalLane="right1_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="53.76" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="11.66" rerouteNo="0" devices="tripinfo_WE_010 emissions_WE_010 ssm_WE_010" vType="veh" speedFactor="1.04" vaporized="">
+        <emissions CO_abs="1706.033319" CO2_abs="152534.929822" HC_abs="10.265550" PMx_abs="2.070289" NOx_abs="56.313544" fuel_abs="48651.927741" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_009" depart="157.50" departLane="left1_0_0" departPos="5.10" departSpeed="6.78" departDelay="0.00" arrival="207.95" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="50.45" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.67" rerouteNo="0" devices="tripinfo_NS_009 emissions_NS_009 ssm_NS_009" vType="veh" speedFactor="1.00" vaporized="">
+        <emissions CO_abs="1450.553662" CO2_abs="153092.106655" HC_abs="9.096557" PMx_abs="2.017539" NOx_abs="55.998923" fuel_abs="48829.575386" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_011" depart="166.00" departLane="bot0_0_0" departPos="5.10" departSpeed="2.42" departDelay="0.00" arrival="213.93" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.93" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.54" rerouteNo="0" devices="tripinfo_WE_011 emissions_WE_011 ssm_WE_011" vType="veh" speedFactor="1.15" vaporized="">
+        <emissions CO_abs="1420.695079" CO2_abs="148120.848071" HC_abs="8.940913" PMx_abs="1.963404" NOx_abs="54.353868" fuel_abs="47243.942243" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_006" depart="172.50" departLane="top0_1_0" departPos="5.10" departSpeed="0.56" departDelay="0.00" arrival="223.33" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="14.00" duration="50.83" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.18" rerouteNo="0" devices="tripinfo_EW_006 emissions_EW_006 ssm_EW_006" vType="veh" speedFactor="0.93" vaporized="">
+        <emissions CO_abs="1435.322843" CO2_abs="146915.778440" HC_abs="9.076425" PMx_abs="1.815462" NOx_abs="53.378544" fuel_abs="46859.752073" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_011" depart="182.50" departLane="left1_0_1" departPos="5.10" departSpeed="12.94" departDelay="0.00" arrival="226.97" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="44.47" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.69" rerouteNo="0" devices="tripinfo_NS_011 emissions_NS_011 ssm_NS_011" vType="veh" speedFactor="1.07" vaporized="">
+        <emissions CO_abs="572.948291" CO2_abs="118106.008228" HC_abs="4.080698" PMx_abs="1.187878" NOx_abs="39.860878" fuel_abs="37670.630243" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_006" depart="181.00" departLane="right0_0_0" departPos="5.10" departSpeed="8.00" departDelay="0.00" arrival="229.26" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="14.32" duration="48.26" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.63" rerouteNo="0" devices="tripinfo_SN_006 emissions_SN_006 ssm_SN_006" vType="veh" speedFactor="0.95" vaporized="">
+        <emissions CO_abs="1064.457322" CO2_abs="135388.472495" HC_abs="7.007692" PMx_abs="1.575337" NOx_abs="48.160410" fuel_abs="43182.989923" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_010" depart="170.00" departLane="left1_0_1" departPos="5.10" departSpeed="5.94" departDelay="0.00" arrival="230.79" arrivalLane="bot0_1_1" arrivalPos="300.00" arrivalSpeed="13.66" duration="60.79" routeLength="623.13" waitingTime="4.42" waitingCount="26" stopTime="0.00" timeLoss="14.45" rerouteNo="0" devices="tripinfo_NS_010 emissions_NS_010 ssm_NS_010" vType="veh" speedFactor="0.91" vaporized="">
+        <emissions CO_abs="2368.528194" CO2_abs="160399.362577" HC_abs="13.740672" PMx_abs="2.106649" NOx_abs="59.308251" fuel_abs="51160.810867" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_012" depart="181.00" departLane="bot0_0_0" departPos="5.10" departSpeed="9.58" departDelay="0.00" arrival="237.14" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="12.97" duration="56.14" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.84" rerouteNo="0" devices="tripinfo_WE_012 emissions_WE_012 ssm_WE_012" vType="veh" speedFactor="0.86" vaporized="">
+        <emissions CO_abs="1172.404767" CO2_abs="141235.205576" HC_abs="8.364874" PMx_abs="1.499116" NOx_abs="49.795917" fuel_abs="45048.132038" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_007" depart="191.25" departLane="top0_1_1" departPos="5.10" departSpeed="9.91" departDelay="0.00" arrival="237.49" arrivalLane="left0_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="46.24" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.21" rerouteNo="0" devices="tripinfo_EW_007 emissions_EW_007 ssm_EW_007" vType="veh" speedFactor="1.07" vaporized="">
+        <emissions CO_abs="936.264832" CO2_abs="131435.215911" HC_abs="6.194833" PMx_abs="1.546151" NOx_abs="46.425312" fuel_abs="41921.990551" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_012" depart="195.00" departLane="left1_0_0" departPos="5.10" departSpeed="0.89" departDelay="0.00" arrival="248.31" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="13.11" duration="53.31" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.65" rerouteNo="0" devices="tripinfo_NS_012 emissions_NS_012 ssm_NS_012" vType="veh" speedFactor="0.87" vaporized="">
+        <emissions CO_abs="1350.008237" CO2_abs="144846.893460" HC_abs="9.021544" PMx_abs="1.666369" NOx_abs="52.127015" fuel_abs="46200.007448" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_013" depart="196.00" departLane="bot0_0_1" departPos="5.10" departSpeed="8.55" departDelay="0.00" arrival="250.42" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="14.70" duration="54.42" routeLength="626.70" waitingTime="2.56" waitingCount="26" stopTime="0.00" timeLoss="11.80" rerouteNo="0" devices="tripinfo_WE_013 emissions_WE_013 ssm_WE_013" vType="veh" speedFactor="0.98" vaporized="">
+        <emissions CO_abs="1936.932062" CO2_abs="160572.281104" HC_abs="11.462741" PMx_abs="2.107671" NOx_abs="58.762038" fuel_abs="51215.685337" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_008" depart="210.00" departLane="top0_1_0" departPos="5.10" departSpeed="6.53" departDelay="0.00" arrival="253.55" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="43.55" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.78" rerouteNo="0" devices="tripinfo_EW_008 emissions_EW_008 ssm_EW_008" vType="veh" speedFactor="1.03" vaporized="">
+        <emissions CO_abs="524.357063" CO2_abs="128074.460463" HC_abs="3.885985" PMx_abs="1.184863" NOx_abs="42.492434" fuel_abs="40850.183436" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_007" depart="211.00" departLane="right0_0_0" departPos="5.10" departSpeed="1.18" departDelay="0.00" arrival="260.13" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="49.13" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="7.53" rerouteNo="0" devices="tripinfo_SN_007 emissions_SN_007 ssm_SN_007" vType="veh" speedFactor="1.03" vaporized="">
+        <emissions CO_abs="1569.431555" CO2_abs="151092.855407" HC_abs="9.658090" PMx_abs="2.041387" NOx_abs="55.769024" fuel_abs="48191.905058" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_013" depart="207.50" departLane="left1_0_0" departPos="5.10" departSpeed="13.39" departDelay="0.00" arrival="260.56" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="53.06" routeLength="612.80" waitingTime="2.45" waitingCount="27" stopTime="0.00" timeLoss="11.47" rerouteNo="0" devices="tripinfo_NS_013 emissions_NS_013 ssm_NS_013" vType="veh" speedFactor="1.04" vaporized="">
+        <emissions CO_abs="1663.492136" CO2_abs="136282.241734" HC_abs="9.618583" PMx_abs="1.688342" NOx_abs="48.800029" fuel_abs="43468.318041" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_014" depart="211.00" departLane="bot0_0_1" departPos="5.10" departSpeed="0.53" departDelay="0.00" arrival="269.92" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="12.52" duration="58.92" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.85" rerouteNo="0" devices="tripinfo_WE_014 emissions_WE_014 ssm_WE_014" vType="veh" speedFactor="0.83" vaporized="">
+        <emissions CO_abs="1570.779854" CO2_abs="155425.813015" HC_abs="10.664877" PMx_abs="1.787667" NOx_abs="56.214584" fuel_abs="49574.348517" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_015" depart="226.00" departLane="bot0_0_0" departPos="5.10" departSpeed="3.82" departDelay="0.00" arrival="272.06" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="14.59" duration="46.06" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.28" rerouteNo="0" devices="tripinfo_WE_015 emissions_WE_015 ssm_WE_015" vType="veh" speedFactor="1.07" vaporized="">
+        <emissions CO_abs="751.506695" CO2_abs="133376.738020" HC_abs="5.024753" PMx_abs="1.253876" NOx_abs="44.861502" fuel_abs="42541.450277" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_009" depart="228.75" departLane="top0_1_0" departPos="5.10" departSpeed="14.90" departDelay="0.00" arrival="274.19" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="45.44" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.05" rerouteNo="0" devices="tripinfo_EW_009 emissions_EW_009 ssm_EW_009" vType="veh" speedFactor="1.15" vaporized="">
+        <emissions CO_abs="690.602246" CO2_abs="115629.242355" HC_abs="4.436592" PMx_abs="1.159318" NOx_abs="39.098602" fuel_abs="36880.707230" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_015" depart="232.50" departLane="left1_0_0" departPos="5.10" departSpeed="7.07" departDelay="0.00" arrival="280.45" arrivalLane="left0_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.95" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.17" rerouteNo="0" devices="tripinfo_NS_015 emissions_NS_015 ssm_NS_015" vType="veh" speedFactor="1.05" vaporized="">
+        <emissions CO_abs="1199.707474" CO2_abs="141185.427115" HC_abs="7.638489" PMx_abs="1.794943" NOx_abs="51.000224" fuel_abs="45031.838837" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_014" depart="220.00" departLane="left1_0_0" departPos="5.10" departSpeed="10.97" departDelay="0.00" arrival="281.01" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="61.01" routeLength="626.70" waitingTime="9.65" waitingCount="27" stopTime="0.00" timeLoss="19.23" rerouteNo="0" devices="tripinfo_NS_014 emissions_NS_014 ssm_NS_014" vType="veh" speedFactor="1.10" vaporized="">
+        <emissions CO_abs="2983.324581" CO2_abs="164676.971463" HC_abs="16.250811" PMx_abs="2.362019" NOx_abs="61.455905" fuel_abs="52525.295810" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_016" depart="245.00" departLane="left1_0_1" departPos="5.10" departSpeed="4.98" departDelay="0.00" arrival="288.56" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="43.56" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.79" rerouteNo="0" devices="tripinfo_NS_016 emissions_NS_016 ssm_NS_016" vType="veh" speedFactor="1.20" vaporized="">
+        <emissions CO_abs="580.785627" CO2_abs="130786.929907" HC_abs="4.133812" PMx_abs="1.255749" NOx_abs="43.776071" fuel_abs="41715.324940" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_008" depart="241.00" departLane="right0_0_1" departPos="5.10" departSpeed="6.81" departDelay="0.00" arrival="292.21" arrivalLane="top0_0_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="51.21" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="9.26" rerouteNo="0" devices="tripinfo_SN_008 emissions_SN_008 ssm_SN_008" vType="veh" speedFactor="1.11" vaporized="">
+        <emissions CO_abs="1518.212806" CO2_abs="146583.079610" HC_abs="9.246221" PMx_abs="1.933499" NOx_abs="53.570013" fuel_abs="46753.540296" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_016" depart="241.00" departLane="bot0_0_1" departPos="5.10" departSpeed="1.40" departDelay="0.00" arrival="296.23" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="13.44" duration="55.23" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="8.59" rerouteNo="0" devices="tripinfo_WE_016 emissions_WE_016 ssm_WE_016" vType="veh" speedFactor="0.90" vaporized="">
+        <emissions CO_abs="1569.805562" CO2_abs="151084.067403" HC_abs="9.953024" PMx_abs="1.828509" NOx_abs="54.818734" fuel_abs="48189.377834" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_010" depart="247.50" departLane="top0_1_1" departPos="5.10" departSpeed="10.99" departDelay="0.00" arrival="297.05" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="12.86" duration="49.55" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.81" rerouteNo="0" devices="tripinfo_EW_010 emissions_EW_010 ssm_EW_010" vType="veh" speedFactor="0.86" vaporized="">
+        <emissions CO_abs="244.092399" CO2_abs="115028.419132" HC_abs="3.325794" PMx_abs="0.736613" NOx_abs="36.706931" fuel_abs="36689.391941" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_017" depart="257.50" departLane="left1_0_0" departPos="5.10" departSpeed="1.23" departDelay="0.00" arrival="305.33" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.83" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.57" rerouteNo="0" devices="tripinfo_NS_017 emissions_NS_017 ssm_NS_017" vType="veh" speedFactor="1.25" vaporized="">
+        <emissions CO_abs="1452.696052" CO2_abs="148602.043706" HC_abs="9.071299" PMx_abs="1.978597" NOx_abs="54.580544" fuel_abs="47397.426492" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="SN_009" depart="271.00" departLane="right0_0_1" departPos="5.10" departSpeed="3.60" departDelay="0.00" arrival="314.61" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="43.61" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.83" rerouteNo="0" devices="tripinfo_SN_009 emissions_SN_009 ssm_SN_009" vType="veh" speedFactor="1.17" vaporized="">
+        <emissions CO_abs="656.436669" CO2_abs="132791.139159" HC_abs="4.462368" PMx_abs="1.314518" NOx_abs="44.721938" fuel_abs="42354.571664" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_018" depart="270.00" departLane="left1_0_1" departPos="5.10" departSpeed="8.87" departDelay="0.00" arrival="317.96" arrivalLane="bot0_1_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.96" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.07" rerouteNo="0" devices="tripinfo_NS_018 emissions_NS_018 ssm_NS_018" vType="veh" speedFactor="1.14" vaporized="">
+        <emissions CO_abs="1134.619479" CO2_abs="137457.053873" HC_abs="7.257469" PMx_abs="1.705324" NOx_abs="49.308747" fuel_abs="43842.683157" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_017" depart="256.00" departLane="bot0_0_0" departPos="5.10" departSpeed="3.23" departDelay="0.00" arrival="321.57" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="13.60" duration="65.57" routeLength="612.80" waitingTime="9.73" waitingCount="27" stopTime="0.00" timeLoss="19.61" rerouteNo="0" devices="tripinfo_WE_017 emissions_WE_017 ssm_WE_017" vType="veh" speedFactor="0.91" vaporized="">
+        <emissions CO_abs="3338.731168" CO2_abs="176560.039159" HC_abs="18.582708" PMx_abs="2.529399" NOx_abs="66.927594" fuel_abs="56315.623698" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_011" depart="266.25" departLane="top0_1_1" departPos="5.10" departSpeed="8.41" departDelay="0.00" arrival="323.08" arrivalLane="left0_0_1" arrivalPos="300.00" arrivalSpeed="13.55" duration="56.83" routeLength="623.13" waitingTime="0.70" waitingCount="1" stopTime="0.00" timeLoss="10.12" rerouteNo="0" devices="tripinfo_EW_011 emissions_EW_011 ssm_EW_011" vType="veh" speedFactor="0.90" vaporized="">
+        <emissions CO_abs="1580.013070" CO2_abs="144637.757671" HC_abs="9.807607" PMx_abs="1.697751" NOx_abs="51.963628" fuel_abs="46133.394618" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_018" depart="271.00" departLane="bot0_0_0" departPos="5.10" departSpeed="9.19" departDelay="0.00" arrival="323.90" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="14.69" duration="52.90" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="11.04" rerouteNo="0" devices="tripinfo_WE_018 emissions_WE_018 ssm_WE_018" vType="veh" speedFactor="1.00" vaporized="">
+        <emissions CO_abs="1492.127069" CO2_abs="143031.229115" HC_abs="9.443177" PMx_abs="1.786850" NOx_abs="51.939972" fuel_abs="45620.809363" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_012" depart="285.00" departLane="top0_1_0" departPos="5.10" departSpeed="6.83" departDelay="0.00" arrival="327.98" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="42.98" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.20" rerouteNo="0" devices="tripinfo_EW_012 emissions_EW_012 ssm_EW_012" vType="veh" speedFactor="1.12" vaporized="">
+        <emissions CO_abs="482.591307" CO2_abs="127019.796284" HC_abs="3.539460" PMx_abs="1.171474" NOx_abs="42.025209" fuel_abs="40513.777052" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="WE_019" depart="286.00" departLane="bot0_0_0" departPos="5.10" departSpeed="0.59" departDelay="0.00" arrival="339.42" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="12.23" duration="53.42" routeLength="626.70" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.19" rerouteNo="0" devices="tripinfo_WE_019 emissions_WE_019 ssm_WE_019" vType="veh" speedFactor="0.82" vaporized="">
+        <emissions CO_abs="810.932319" CO2_abs="137431.953572" HC_abs="6.738479" PMx_abs="1.142101" NOx_abs="46.407717" fuel_abs="43835.224455" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_019" depart="282.50" departLane="left1_0_0" departPos="5.10" departSpeed="14.15" departDelay="0.00" arrival="342.01" arrivalLane="left0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="59.51" routeLength="626.70" waitingTime="8.65" waitingCount="27" stopTime="0.00" timeLoss="17.73" rerouteNo="0" devices="tripinfo_NS_019 emissions_NS_019 ssm_NS_019" vType="veh" speedFactor="1.08" vaporized="">
+        <emissions CO_abs="2614.536128" CO2_abs="150930.761790" HC_abs="14.240966" PMx_abs="2.056555" NOx_abs="55.219471" fuel_abs="48140.869986" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_020" depart="295.00" departLane="left1_0_0" departPos="5.10" departSpeed="12.40" departDelay="0.00" arrival="343.50" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="48.50" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="6.97" rerouteNo="0" devices="tripinfo_NS_020 emissions_NS_020 ssm_NS_020" vType="veh" speedFactor="1.07" vaporized="">
+        <emissions CO_abs="1087.406526" CO2_abs="128939.279507" HC_abs="6.839845" PMx_abs="1.506084" NOx_abs="45.469332" fuel_abs="41126.016722" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_021" depart="307.50" departLane="left1_0_0" departPos="5.10" departSpeed="3.78" departDelay="0.00" arrival="355.00" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="47.50" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="5.85" rerouteNo="0" devices="tripinfo_NS_021 emissions_NS_021 ssm_NS_021" vType="veh" speedFactor="1.01" vaporized="">
+        <emissions CO_abs="1355.493798" CO2_abs="146035.208791" HC_abs="8.542839" PMx_abs="1.908646" NOx_abs="53.353227" fuel_abs="46578.713551" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_013" depart="303.75" departLane="top0_1_0" departPos="5.10" departSpeed="10.36" departDelay="0.00" arrival="363.16" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="13.56" duration="59.41" routeLength="626.70" waitingTime="4.32" waitingCount="26" stopTime="0.00" timeLoss="13.20" rerouteNo="0" devices="tripinfo_EW_013 emissions_EW_013 ssm_EW_013" vType="veh" speedFactor="0.90" vaporized="">
+        <emissions CO_abs="1985.061059" CO2_abs="148246.021292" HC_abs="11.716092" PMx_abs="1.789158" NOx_abs="53.443357" fuel_abs="47284.462827" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_022" depart="320.00" departLane="left1_0_1" departPos="5.10" departSpeed="7.17" departDelay="0.00" arrival="365.71" arrivalLane="bot0_1_1" arrivalPos="300.00" arrivalSpeed="15.00" duration="45.71" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.63" rerouteNo="0" devices="tripinfo_NS_022 emissions_NS_022 ssm_NS_022" vType="veh" speedFactor="1.05" vaporized="">
+        <emissions CO_abs="941.152335" CO2_abs="134517.131534" HC_abs="6.306265" PMx_abs="1.575545" NOx_abs="47.523886" fuel_abs="42904.984949" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="NS_023" depart="332.50" departLane="left1_0_1" departPos="5.10" departSpeed="4.52" departDelay="0.00" arrival="383.40" arrivalLane="bot0_1_0" arrivalPos="300.00" arrivalSpeed="13.23" duration="50.90" routeLength="623.13" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.07" rerouteNo="0" devices="tripinfo_NS_023 emissions_NS_023 ssm_NS_023" vType="veh" speedFactor="0.88" vaporized="">
+        <emissions CO_abs="858.085638" CO2_abs="132924.010054" HC_abs="6.403979" PMx_abs="1.289191" NOx_abs="45.888066" fuel_abs="42397.158709" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_014" depart="322.50" departLane="top0_1_0" departPos="5.10" departSpeed="11.78" departDelay="0.00" arrival="384.01" arrivalLane="top0_0_0" arrivalPos="300.00" arrivalSpeed="15.00" duration="61.51" routeLength="626.70" waitingTime="10.27" waitingCount="26" stopTime="0.00" timeLoss="19.73" rerouteNo="0" devices="tripinfo_EW_014 emissions_EW_014 ssm_EW_014" vType="veh" speedFactor="1.11" vaporized="">
+        <emissions CO_abs="3031.796828" CO2_abs="165172.223075" HC_abs="16.446931" PMx_abs="2.345779" NOx_abs="61.550515" fuel_abs="52683.302180" electricity_abs="0"/>
+    </tripinfo>
+    <tripinfo id="EW_015" depart="341.25" departLane="top0_1_0" departPos="5.10" departSpeed="3.87" departDelay="0.00" arrival="396.27" arrivalLane="right1_0_0" arrivalPos="300.00" arrivalSpeed="12.45" duration="55.02" routeLength="612.80" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.82" rerouteNo="0" devices="tripinfo_EW_015 emissions_EW_015 ssm_EW_015" vType="veh" speedFactor="0.83" vaporized="">
+        <emissions CO_abs="1210.461317" CO2_abs="141783.634617" HC_abs="8.642117" PMx_abs="1.502499" NOx_abs="50.401161" fuel_abs="45223.066219" electricity_abs="0"/>
+    </tripinfo>
+</tripinfos>

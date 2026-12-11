@@ -4,8 +4,8 @@ import argparse,csv,json,math
 R=Path(__file__).resolve().parents[1]
 MET=['TT','P95','delay','fuel_L_per_100km','co2_g_per_km','ttc_original_directed_le3','ttc_original_directed_lt3','ttc_deduplicated_events','ttc_exposure_seconds','arrived','collisions','teleports']
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args();root=Path(a.run)
- ref=json.loads((R/'results/reference/RESULTS.json').read_text())+json.loads((R/'results/baselines/RESULTS.json').read_text())
+ p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--reference',help='Explicit frozen RESULTS.json for a separate demand set');a=p.parse_args();root=Path(a.run)
+ ref=json.loads(Path(a.reference).read_text()) if a.reference else json.loads((R/'results/reference/RESULTS.json').read_text())+json.loads((R/'results/baselines/RESULTS.json').read_text())
  key=lambda x:(x['scenario'],x['seed_index'],x['group'],x['replica'] if x['group'] in ['B','D'] else 1)
  lookup={key(x):x for x in ref if x['end']==720};rows=[]
  for e in json.loads((root/'RESULTS.json').read_text()):

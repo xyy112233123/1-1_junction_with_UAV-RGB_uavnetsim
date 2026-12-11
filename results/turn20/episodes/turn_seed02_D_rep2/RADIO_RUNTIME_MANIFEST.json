@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "backend": "UavNetSim.ExternalSession",
+  "sys_path": [
+    "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/UavNetSim",
+    "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/UavNetSim",
+    "/usr/lib/python312.zip",
+    "/usr/lib/python3.12",
+    "/usr/lib/python3.12/lib-dynload",
+    "/ssd/xyy/for_uavnetsim/.venv/lib/python3.12/site-packages"
+  ],
+  "module_files": {
+    "utils.config": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/UavNetSim/utils/config.py",
+    "phy.a2a": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/UavNetSim/phy/a2a.py",
+    "phy.channel": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/UavNetSim/phy/channel.py",
+    "simulator.external": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_rgb_uavnetsim_turn20_20261211_01/implementation/UavNetSim/simulator/external.py"
+  },
+  "dependencies": {
+    "simpy": "4.1.2",
+    "numpy": "2.5.4",
+    "shapely": "2.2.0",
+    "pydantic": "2.14.0"
+  },
+  "config": {
+    "TRANSMITTING_POWER": 0.1,
+    "CARRIER_FREQUENCY": 2400000000.0,
+    "BIT_RATE": 2000000.0,
+    "SINR_THRESHOLD_DB": 6,
+    "LOS_A2A_MODEL": "free_space",
+    "NLOS_A2A_MODEL": "urban"
+  }
+}

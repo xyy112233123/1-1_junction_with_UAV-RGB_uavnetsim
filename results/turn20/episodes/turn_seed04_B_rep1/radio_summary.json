@@ -1,0 +1,38 @@
+{
+  "backend": "UavNetSim.ExternalSession",
+  "sent": 4430,
+  "delivered": 4430,
+  "failed": 0,
+  "pending": 0,
+  "delivery_ratio": 1.0,
+  "by_kind": {
+    "TL_FRAME": {
+      "delivered": 720,
+      "failed": 0
+    },
+    "BEACON": {
+      "delivered": 3634,
+      "failed": 0
+    },
+    "CAV_FRAME": {
+      "delivered": 36,
+      "failed": 0
+    },
+    "SIGNAL": {
+      "delivered": 36,
+      "failed": 0
+    },
+    "REVOKE": {
+      "delivered": 4,
+      "failed": 0
+    }
+  },
+  "latency_mean_s": 0.003866357336343093,
+  "latency_p95_s": 0.008234100000001377,
+  "application_quantization_s": 0.01,
+  "added_fixed_delay_s": 0,
+  "channel_mode": "a2a",
+  "routing": "Greedy",
+  "mac": "CSMA_CA",
+  "tx_power_w": 0.1
+}

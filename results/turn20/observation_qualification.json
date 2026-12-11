@@ -1,0 +1,38 @@
+[
+  {
+    "run": "integration_01/turn_seed01_B_rep1",
+    "frames": 180,
+    "truth_vehicle_frames": 1526,
+    "detection_vehicle_frames": 1526,
+    "recall": 1.0,
+    "precision": 1.0,
+    "position_mean": 0.4391869542682073,
+    "position_p95": 0.6413590127646521,
+    "lane_agreement": 0.9909596662030598,
+    "speed_mae": 0.7513011493698399,
+    "acceleration_mae": 0.3343453965099642,
+    "confirmed_identity_errors": 0,
+    "false_clear_leader_cases": 0,
+    "external_lane_centerline_coverage": true,
+    "render_wall_seconds": 58.32743256201502,
+    "passed": true
+  },
+  {
+    "run": "integration_01/turn_seed01_D_rep1",
+    "frames": 180,
+    "truth_vehicle_frames": 1526,
+    "detection_vehicle_frames": 1526,
+    "recall": 1.0,
+    "precision": 1.0,
+    "position_mean": 0.4395770167403044,
+    "position_p95": 0.6413076208657947,
+    "lane_agreement": 0.9909659485753995,
+    "speed_mae": 0.751776351986689,
+    "acceleration_mae": 0.33520857796610964,
+    "confirmed_identity_errors": 0,
+    "false_clear_leader_cases": 0,
+    "external_lane_centerline_coverage": true,
+    "render_wall_seconds": 58.353023704490624,
+    "passed": true
+  }
+]
