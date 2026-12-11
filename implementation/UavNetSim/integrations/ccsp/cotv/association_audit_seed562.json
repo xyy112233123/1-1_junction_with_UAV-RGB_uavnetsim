@@ -1,0 +1,12 @@
+{
+  "selected_actors": [
+    368
+  ],
+  "counts": {
+    "frames": 3000,
+    "selected_visible_pairs": 2553,
+    "confirmed": 2553,
+    "confirmed_without_truth_pair": 2
+  },
+  "method": "same-frame CAV self-position; truth used only for post-hoc replay audit"
+}

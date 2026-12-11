@@ -1,0 +1,344 @@
+{
+  "capture": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-kalman-online-20261017-seed551",
+  "scope": "One real live simulator run; finite same-map validation, not generalization or repeated-run confidence.",
+  "gates": {
+    "actual_live_kalman": true,
+    "capture_complete_without_errors": true,
+    "requested_300_seconds": true,
+    "expected_frame_count": true,
+    "streams_frame_and_time_aligned": true,
+    "source_sampling_10hz": true,
+    "target_50_reached_without_exceeding": true,
+    "all_logged_signals_complete_cycle": true,
+    "cleanup_restored": true,
+    "enough_moving_samples": true,
+    "tracking_coverage_at_least_80pct": true,
+    "current_mae_at_most_1m_s": true,
+    "current_p95_at_most_2_5m_s": true,
+    "no_cross_vehicle_track_switch": true,
+    "no_vehicle_track_fragmentation": false,
+    "every_in_view_vehicle_has_speed": true,
+    "independent_training_capture_and_seed": true
+  },
+  "passed": false,
+  "realtime_10fps_met": false,
+  "realtime_scope": "10 Hz source sampling and 10 FPS wall throughput are separate; throughput reported, not silently treated as a quality pass.",
+  "capture_seconds": 300.0,
+  "frames": 3000,
+  "traffic": {
+    "target": 50,
+    "peak": 50,
+    "first_target_elapsed_s": 28.05,
+    "mean_active_after_first_target": 49.993382352941175,
+    "fraction_at_target_after_first_target": 0.9933823529411765,
+    "spawned": 135,
+    "despawned": 74
+  },
+  "performance": {
+    "processed_frames": 3000,
+    "active_wall_s": 559.9443801702,
+    "actual_output_fps": 5.357674987448081,
+    "simulation_realtime_factor": 0.535678204161684,
+    "scheduling": "synchronous backpressure; 20 simulation ticks/s, 10 sampled images/s; no inference frame drops",
+    "latency_scope": "wall monotonic clock; callback_to_publish excludes sensor rendering and browser/network; tick_to_publish includes tick/render wait; neither includes browser paint",
+    "speed_window_s": 0.6,
+    "speed_estimator": "kalman",
+    "position_std_m": 0.2,
+    "acceleration_std_m_s2": 4.0,
+    "inference_tracking_ms": {
+      "mean": 45.22807325298587,
+      "p50": 36.68313240632415,
+      "p95": 70.20796507131308,
+      "max": 506.9197122938931
+    },
+    "callback_to_publish_ms": {
+      "mean": 82.76264154243593,
+      "p50": 72.27205391973257,
+      "p95": 122.23987861070782,
+      "max": 546.9283331185579
+    },
+    "tick_to_publish_ms": {
+      "mean": 120.44182921340689,
+      "p50": 110.1516259368509,
+      "p95": 163.41280082706362,
+      "max": 578.7362791597843
+    },
+    "output_interval_ms": {
+      "mean": 186.63033703699088,
+      "p50": 176.9845758099109,
+      "p95": 230.6796794524416,
+      "max": 640.3732290491462
+    }
+  },
+  "accuracy": {
+    "frames": 3000,
+    "frames_without_truth": [],
+    "vehicles_in_view": 135,
+    "visible_vehicle_frames": 143007,
+    "matched_vehicle_frames": 142058,
+    "valid_speed_samples": 141350,
+    "tracking_coverage": 0.9933639612046963,
+    "speed_coverage": 0.9884131546008237,
+    "unmatched_visual_track_samples": 126,
+    "visual_track_samples": 142184,
+    "track_to_actor_switches": 0,
+    "vehicle_track_fragmentations": 3,
+    "current": {
+      "samples": 141350,
+      "mae_m_s": 0.09831975134940711,
+      "rmse_m_s": 0.32273445172451837,
+      "p95_abs_m_s": 0.6500436815249194,
+      "bias_m_s": 0.009739343980259121
+    },
+    "window": {
+      "samples": 0,
+      "mae_m_s": null,
+      "rmse_m_s": null,
+      "p95_abs_m_s": null,
+      "bias_m_s": null
+    },
+    "moving_current": {
+      "samples": 24352,
+      "mae_m_s": 0.44879154395997145,
+      "rmse_m_s": 0.6899277259972746,
+      "p95_abs_m_s": 1.4184012493619353,
+      "bias_m_s": -0.049430562077973104
+    },
+    "stopped_current": {
+      "samples": 116528,
+      "mae_m_s": 0.021966485180950807,
+      "rmse_m_s": 0.14352503287170054,
+      "p95_abs_m_s": 0.04220296217640121,
+      "bias_m_s": 0.021776004964330378
+    }
+  },
+  "visual_status_counts": {
+    "warming_up": 716,
+    "valid": 141468
+  },
+  "cleanup": {
+    "remaining_vehicles": 0,
+    "world_settings_restored": true
+  },
+  "performance_after_first_target": {
+    "frames": 2720,
+    "wall_s": 511.58716744277626,
+    "output_fps": 5.31678699760241,
+    "callback_to_publish_p95_ms": 122.38629425410181
+  },
+  "date": "2026-10-17",
+  "seed": 551,
+  "unit_tests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "signal_cycles": {
+    "935311": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935306": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935302": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935304": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935305": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935301": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935303": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935310": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935300": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935309": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935308": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 6,
+      "complete_cycle_observed": true
+    },
+    "935307": {
+      "states_seen": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "transitions": 7,
+      "complete_cycle_observed": true
+    }
+  },
+  "recovered_visible_gaps": {
+    "count": 112,
+    "same_id": 109,
+    "changed_id": 3,
+    "max_missing_s": 2.2
+  },
+  "id_changes": [
+    {
+      "actor_id": 72,
+      "first_missing_frame": 6360,
+      "recovered_frame": 6402,
+      "missing_samples": 21,
+      "missing_duration_s": 2.1,
+      "same_id": false,
+      "old_id": 41,
+      "new_id": 84,
+      "start_elapsed_s": 144.45000000000002,
+      "recovery_elapsed_s": 146.55,
+      "missing_frames_with_detection_iou_ge_0_1": 11,
+      "identity_max_gap_s": 1.5,
+      "diagnosis": "Observed track gap exceeds 1.5 s identity retention. Detection overlap is diagnostic only; truth was not used at runtime."
+    },
+    {
+      "actor_id": 91,
+      "first_missing_frame": 9182,
+      "recovered_frame": 9214,
+      "missing_samples": 16,
+      "missing_duration_s": 1.6,
+      "same_id": false,
+      "old_id": 60,
+      "new_id": 134,
+      "start_elapsed_s": 285.55,
+      "recovery_elapsed_s": 287.15000000000003,
+      "missing_frames_with_detection_iou_ge_0_1": 11,
+      "identity_max_gap_s": 1.5,
+      "diagnosis": "Observed track gap exceeds 1.5 s identity retention. Detection overlap is diagnostic only; truth was not used at runtime."
+    },
+    {
+      "actor_id": 99,
+      "first_missing_frame": 9234,
+      "recovered_frame": 9278,
+      "missing_samples": 22,
+      "missing_duration_s": 2.2,
+      "same_id": false,
+      "old_id": 68,
+      "new_id": 136,
+      "start_elapsed_s": 288.15000000000003,
+      "recovery_elapsed_s": 290.35,
+      "missing_frames_with_detection_iou_ge_0_1": 8,
+      "identity_max_gap_s": 1.5,
+      "diagnosis": "Observed track gap exceeds 1.5 s identity retention. Detection overlap is diagnostic only; truth was not used at runtime."
+    }
+  ],
+  "traffic_accounting": {
+    "spawned": 135,
+    "explicit_despawned": 74,
+    "final_active": 50,
+    "other_disappeared_actor_ids": [
+      36,
+      53,
+      56,
+      67,
+      68,
+      71,
+      73,
+      78,
+      82,
+      103,
+      117
+    ],
+    "note": "TrafficFlow drops RuntimeError actor entries without incrementing despawned; disappearance cause not recorded. Actual sampled population is independently logged."
+  },
+  "paired_comparison": {
+    "common_samples": 141350,
+    "regression_mae_m_s": 0.10298443206373013,
+    "kalman_mae_m_s": 0.09831975134940707,
+    "reduction_pct": 4.529500838958267,
+    "online_kalman_exactly_reproduced": true
+  },
+  "cleanup_check": {
+    "remaining_vehicles": 0,
+    "remaining_rgb_cameras": 0,
+    "synchronous_mode": false,
+    "dedicated_engine_stop_requested": true,
+    "released_ports": {
+      "2000": true,
+      "2001": true,
+      "41451": true,
+      "8765": true,
+      "8766": true
+    }
+  },
+  "source_sha256": {
+    "run_hover_speed.py": "b82d4b829ef091c0a92acf71c543b7a31089bb83ced93b621e8806a79543c8fa",
+    "hover_live.py": "2497333e72d3a6af2d1635fb058cda7bdc905d6cb828eb79e0f3d7c8dd82a3f0",
+    "hover_speed.py": "a27b3944fa16ea3716a7eea80e8f8a9136a0ef72cea5cc74ee8e3622cfbf4aaf",
+    "audit_hover_online.py": "4d46f69d6d8e53ace8cfba33e1fb728a8a9db7d3ea63dba97297403c3d657dda",
+    "compare_hover_speed.py": "ce592cf9a67f42f367ce5d5100d09c65f2c22d61abffb0e9efbe695abaf54d78"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "Python syntax",
+    "relative policy/renderer/radio paths",
+    "native exact-copy prepared",
+    "dedicated output-only launcher entry"
+  ]
+}

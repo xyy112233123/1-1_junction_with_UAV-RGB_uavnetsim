@@ -1,0 +1,88 @@
+--- original/implementation/rgb_engine.py
++++ portable/implementation/rgb_engine.py
+@@ -17,7 +17,7 @@
+     if lane.get('id') in LANES+OUTLANES:lanes[lane.get('id')]=dict(shape=[[float(x) for x in p.split(',')] for p in lane.get('shape').split()],width=float(lane.get('width','3.2')),length=float(lane.get('length')))
+   self.map=Map(lanes);self.identity=Identity();self.pending_beacons=[];self.rgb_closed=False
+   env=dict(os.environ,PYTHONPATH=str(B)+':'+str(B/'TransSimHub'),PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+-  self.renderer=RPC(['/usr/bin/xvfb-run','-a',str(PROJECT/'experiments/tshub_uav_1x1/.venv/bin/python'),'-B',str(B/'render_worker.py'),str(self.rgbdir),str(assets/'rgb'),str(self.seeds['lane'])],env,self.out/'renderer.log')
++  self.renderer=RPC(['/usr/bin/xvfb-run','-a',os.environ.get('COTV_RENDER_PYTHON', str(PROJECT/'.runtime/render/bin/python')),'-B',str(B/'render_worker.py'),str(self.rgbdir),str(assets/'rgb'),str(self.seeds['lane'])],env,self.out/'renderer.log')
+   self.quality=(self.out/'observation_quality.jsonl').open('w');self.render_wall=[]
+  def sample(self):
+   now=self.tick/100.;truth={};visual={}
+--- original/implementation/radio.py
++++ portable/implementation/radio.py
+@@ -6,7 +6,7 @@
+  def __init__(self,out,seed):
+   self.out=out;self.records=[];self.frames={};self.previous={};self.sent=0;self.received=0;self.dropped=0;self.latencies=[];self.by_kind={};self.tick=0;self.closed=False
+   env=dict(os.environ,PYTHONPATH=str(B/'UavNetSim'),PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MPLCONFIGDIR=str(out/'mpl'))
+-  self.rpc=RPC(['/ssd/xyy/for_uavnetsim/.venv/bin/python','-B',str(B/'radio_worker.py')],env,out/'radio_worker.log')
++  self.rpc=RPC([os.environ.get('COTV_RADIO_PYTHON', str(B.parent/'.runtime/radio/bin/python')),'-B',str(B/'radio_worker.py')],env,out/'radio_worker.log')
+   self.positions={'uav':[300,300,450],'tl':[300,300,5]}
+   self.manifest=self.rpc.ask(dict(op='init',output=str(out),seed=seed,positions=self.positions));write(out/'RADIO_RUNTIME_MANIFEST.json',self.manifest)
+   self.tx=(out/'radio_submissions.jsonl').open('w')
+--- original/implementation/common.py
++++ portable/implementation/common.py
+@@ -1,7 +1,7 @@
+ import csv,hashlib,json,os,sys
+ from pathlib import Path
+ B=Path(__file__).resolve().parent
+-PROJECT=Path('/ssd/xyy/for_sumo')
++PROJECT=Path(__file__).resolve().parents[1]
+ SNAP=B/'flow_snapshot'
+ sys.path=[p for p in sys.path if p!='/usr/share/sumo/tools']
+ # Import only the copied Flow tree, not mutable project sources.
+@@ -11,8 +11,8 @@
+ spec=importlib.util.spec_from_file_location('flow',str(SNAP/'__init__.py'),submodule_search_locations=[str(SNAP)])
+ flow=importlib.util.module_from_spec(spec);sys.modules['flow']=flow;spec.loader.exec_module(flow)
+ CONFIG=json.loads((B/'training_config.json').read_text())
+-NATIVE=PROJECT/'outputs/cav_ppo/three_in_two_out_exp_20261206_05/ssm_fix_01/sumo_src/bin/sumo'
+-NETCONVERT=PROJECT/'envs/cotv/lib/python3.7/site-packages/sumo/bin/netconvert'
++NATIVE=Path(os.environ.get('COTV_SUMO', str(PROJECT/'native/bin/sumo')))
++NETCONVERT=Path(os.environ.get('COTV_NETCONVERT', '/usr/bin/netconvert'))
+ EXPECTED_SHA='7b39fe78f8d117ccceeae4a527ddec3d00d306fc9fb155eb0d982a085e6da744'
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def write(p,x):
+--- original/training/evaluate.py
++++ portable/training/evaluate.py
+@@ -11,7 +11,7 @@
+  for group in CONFIG['evaluation']['groups']:
+   jobs=[]
+   for i in range(count):
+-   out=root/(group+'_%02d'%(i+1));cmd=[str(PROJECT/'tools/cav_ppo/run_online.sh'),'--evaluation-entry',str(B/'entry.py'),'--output',str(out),'--group',group,'--ssm','--split',split,'--seed-index',str(i),'--replica',str(replica),'--checkpoint',str(checkpoint)]
++   out=root/(group+'_%02d'%(i+1));cmd=[str(PROJECT/'scripts/run_training_episode.sh'),'--evaluation-entry',str(B/'entry.py'),'--output',str(out),'--group',group,'--ssm','--split',split,'--seed-index',str(i),'--replica',str(replica),'--checkpoint',str(checkpoint)]
+    log=(root/(out.name+'.console.log')).open('w');jobs.append((subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT),log,out,i))
+   failures=[]
+   for process,log,out,i in jobs:
+--- original/training/trainer.py
++++ portable/training/trainer.py
+@@ -51,7 +51,7 @@
+   current=root/('R%d.pkl'%(rnd-1));jobs=[]
+   for r in [r for r in rows if int(r['round'])==rnd]:
+    dest=root/('R%02d_E%02d'%(rnd,int(r['episode'])))
+-   cmd=[str(PROJECT/'tools/cav_ppo/run_online.sh'),'--evaluation-entry',str(B/'entry.py'),'--output',str(dest),'--mode','collect','--checkpoint',str(current),'--replica',str(a.replica),'--round-number',str(rnd),'--episode-number',r['episode']]
++   cmd=[str(PROJECT/'scripts/run_training_episode.sh'),'--evaluation-entry',str(B/'entry.py'),'--output',str(dest),'--mode','collect','--checkpoint',str(current),'--replica',str(a.replica),'--round-number',str(rnd),'--episode-number',r['episode']]
+    log=(root/('R%02d_E%02d.console.log'%(rnd,int(r['episode'])))).open('w');jobs.append((subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT),dest,log))
+   failures=[]
+   for process,dest,log in jobs:
+--- original/training/common.py
++++ portable/training/common.py
+@@ -1,7 +1,7 @@
+ import csv,hashlib,json,os,sys
+ from pathlib import Path
+ B=Path(__file__).resolve().parent
+-PROJECT=Path('/ssd/xyy/for_sumo')
++PROJECT=Path(__file__).resolve().parents[1]
+ SNAP=B/'flow_snapshot'
+ sys.path=[p for p in sys.path if p!='/usr/share/sumo/tools']
+ # Import only the copied Flow tree, not mutable project sources.
+@@ -11,8 +11,8 @@
+ spec=importlib.util.spec_from_file_location('flow',str(SNAP/'__init__.py'),submodule_search_locations=[str(SNAP)])
+ flow=importlib.util.module_from_spec(spec);sys.modules['flow']=flow;spec.loader.exec_module(flow)
+ CONFIG=json.loads((B/'training_config.json').read_text())
+-NATIVE=PROJECT/'outputs/cav_ppo/three_in_two_out_exp_20261206_05/ssm_fix_01/sumo_src/bin/sumo'
+-NETCONVERT=PROJECT/'envs/cotv/lib/python3.7/site-packages/sumo/bin/netconvert'
++NATIVE=Path(os.environ.get('COTV_SUMO', str(PROJECT/'native/bin/sumo')))
++NETCONVERT=Path(os.environ.get('COTV_NETCONVERT', '/usr/bin/netconvert'))
+ EXPECTED_SHA='7b39fe78f8d117ccceeae4a527ddec3d00d306fc9fb155eb0d982a085e6da744'
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def write(p,x):

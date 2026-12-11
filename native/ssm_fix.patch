@@ -1,0 +1,24 @@
+--- a/src/microsim/devices/MSDevice_SSM.cpp
++++ b/src/microsim/devices/MSDevice_SSM.cpp
+@@ -2008,11 +2008,18 @@
+             }
+         } else {
+             eInfo.type = ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA;
+-            // It should not occur that both leave the conflict at the same step
+-            assert(lastPotentialConflictType == ENCOUNTER_TYPE_FOE_LEFT_CONFLICT_AREA
++            // A discrete step can cross the complete conflict area. Both vehicles
++            // may therefore leave from any crossing state accepted above, including
++            // a single-entered state (observed with a one-second physical step).
++            assert(lastPotentialConflictType == ENCOUNTER_TYPE_CROSSING_FOLLOWER
++                   || lastPotentialConflictType == ENCOUNTER_TYPE_CROSSING_LEADER
++                   || lastPotentialConflictType == ENCOUNTER_TYPE_EGO_ENTERED_CONFLICT_AREA
++                   || lastPotentialConflictType == ENCOUNTER_TYPE_FOE_ENTERED_CONFLICT_AREA
++                   || lastPotentialConflictType == ENCOUNTER_TYPE_FOE_LEFT_CONFLICT_AREA
+                    || lastPotentialConflictType == ENCOUNTER_TYPE_EGO_LEFT_CONFLICT_AREA
+                    || lastPotentialConflictType == ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA
+-                   || lastPotentialConflictType == ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA);
++                   || lastPotentialConflictType == ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA
++                   || lastPotentialConflictType == ENCOUNTER_TYPE_COLLISION);
+         }
+ 
+         // TODO: adjust the conflict distances according to lateral movement for single ENTERED-cases

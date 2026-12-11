@@ -1,0 +1,1666 @@
+{
+  "status": "passed",
+  "date": "2026-10-17",
+  "capture": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-online-20261017-seed557-v11",
+  "online_audit": {
+    "capture": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-online-20261017-seed557-v11",
+    "scope": "One real live simulator run; finite same-map validation, not generalization or repeated-run confidence.",
+    "gates": {
+      "saved_rgb_frames_complete": true,
+      "recorded_video_frames_complete": true,
+      "traffic_accounted_each_frame": true,
+      "traffic_final_balanced": true,
+      "departures_logged_exactly_once": true,
+      "actual_output_at_least_10fps": true,
+      "actual_live_kalman": true,
+      "capture_complete_without_errors": true,
+      "requested_300_seconds": true,
+      "expected_frame_count": true,
+      "streams_frame_and_time_aligned": true,
+      "source_sampling_10hz": true,
+      "target_50_reached_without_exceeding": true,
+      "all_logged_signals_complete_cycle": true,
+      "cleanup_restored": true,
+      "enough_moving_samples": true,
+      "tracking_coverage_at_least_80pct": true,
+      "current_mae_at_most_1m_s": true,
+      "current_p95_at_most_2_5m_s": true,
+      "no_cross_vehicle_track_switch": true,
+      "no_vehicle_track_fragmentation": true,
+      "every_in_view_vehicle_has_speed": true,
+      "independent_training_capture_and_seed": true,
+      "sustained_output_after_first_50_at_least_10fps": true
+    },
+    "passed": true,
+    "realtime_10fps_met": true,
+    "realtime_scope": "10 Hz source sampling and >=10 FPS wall throughput are separate gates; actual output includes recording drain.",
+    "capture_seconds": 300.0,
+    "frames": 3000,
+    "traffic": {
+      "target": 50,
+      "peak": 50,
+      "first_target_elapsed_s": 30.1,
+      "mean_active_after_first_target": 49.99,
+      "fraction_at_target_after_first_target": 0.99,
+      "spawned": 146,
+      "despawned": 96,
+      "explicit_departures": 83,
+      "externally_removed": 13,
+      "final_active": 50,
+      "accounting_balanced": true
+    },
+    "performance": {
+      "processed_frames": 3000,
+      "active_wall_s": 239.72764556994662,
+      "actual_output_fps": 12.514201242278808,
+      "simulation_realtime_factor": 1.2514201242278808,
+      "scheduling": "unpaced synchronous capture; 20 physics ticks and 10 camera images per simulation second; one outstanding inference overlaps the next capture; bounded ordered recording; all workers drained before summary; no frame drops",
+      "latency_scope": "wall monotonic clock; callback_to_publish excludes sensor rendering and browser/network; tick_to_publish includes both physics ticks and camera render wait; neither includes browser paint",
+      "speed_window_s": 0.6,
+      "speed_estimator": "kalman",
+      "position_std_m": 0.2,
+      "acceleration_std_m_s2": 4.0,
+      "inference_tracking_ms": {
+        "mean": 50.52158461433525,
+        "p50": 47.07233957014978,
+        "p95": 73.71943043544887,
+        "max": 386.698090005666
+      },
+      "callback_to_publish_ms": {
+        "mean": 76.8583142942128,
+        "p50": 73.12283269129694,
+        "p95": 109.8971639992669,
+        "max": 410.761799197644
+      },
+      "tick_to_publish_ms": {
+        "mean": 141.0906993849203,
+        "p50": 139.35202010907233,
+        "p95": 178.7736256374046,
+        "max": 491.59227311611176
+      },
+      "output_interval_ms": {
+        "mean": 79.88565040767814,
+        "p50": 78.08494404889643,
+        "p95": 117.29084376711398,
+        "max": 427.4729839526117
+      }
+    },
+    "accuracy": {
+      "frames": 3000,
+      "frames_without_truth": [],
+      "vehicles_in_view": 146,
+      "visible_vehicle_frames": 143111,
+      "matched_vehicle_frames": 141871,
+      "valid_speed_samples": 141103,
+      "tracking_coverage": 0.9913353969995319,
+      "speed_coverage": 0.9859689332056935,
+      "unmatched_visual_track_samples": 25,
+      "visual_track_samples": 141896,
+      "track_to_actor_switches": 0,
+      "vehicle_track_fragmentations": 0,
+      "current": {
+        "samples": 141103,
+        "mae_m_s": 0.12028724934969831,
+        "rmse_m_s": 0.3648016055304886,
+        "p95_abs_m_s": 0.7845130335467426,
+        "bias_m_s": 0.01123989090185631
+      },
+      "window": {
+        "samples": 0,
+        "mae_m_s": null,
+        "rmse_m_s": null,
+        "p95_abs_m_s": null,
+        "bias_m_s": null
+      },
+      "moving_current": {
+        "samples": 26412,
+        "mae_m_s": 0.4996760928710872,
+        "rmse_m_s": 0.7527741667146198,
+        "p95_abs_m_s": 1.577987020055667,
+        "bias_m_s": -0.06708560885479335
+      },
+      "stopped_current": {
+        "samples": 114218,
+        "mae_m_s": 0.029275316463030287,
+        "rmse_m_s": 0.16179078819120338,
+        "p95_abs_m_s": 0.06161819841847814,
+        "bias_m_s": 0.02909550471629669
+      }
+    },
+    "visual_status_counts": {
+      "warming_up": 766,
+      "valid": 141125,
+      "unreliable": 5
+    },
+    "recovered_visible_gaps": {
+      "count": 95,
+      "same_id": 95,
+      "changed_id": 0,
+      "max_missing_s": 3.0,
+      "events": [
+        {
+          "actor_id": 329,
+          "first_missing_frame": 65238,
+          "recovered_frame": 65240,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 2,
+          "new_id": 2
+        },
+        {
+          "actor_id": 329,
+          "first_missing_frame": 65252,
+          "recovered_frame": 65260,
+          "missing_samples": 4,
+          "missing_duration_s": 0.4,
+          "same_id": true,
+          "old_id": 2,
+          "new_id": 2
+        },
+        {
+          "actor_id": 329,
+          "first_missing_frame": 65270,
+          "recovered_frame": 65276,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 2,
+          "new_id": 2
+        },
+        {
+          "actor_id": 329,
+          "first_missing_frame": 65352,
+          "recovered_frame": 65354,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 2,
+          "new_id": 2
+        },
+        {
+          "actor_id": 330,
+          "first_missing_frame": 63786,
+          "recovered_frame": 63790,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 3,
+          "new_id": 3
+        },
+        {
+          "actor_id": 330,
+          "first_missing_frame": 63792,
+          "recovered_frame": 63810,
+          "missing_samples": 9,
+          "missing_duration_s": 0.9,
+          "same_id": true,
+          "old_id": 3,
+          "new_id": 3
+        },
+        {
+          "actor_id": 330,
+          "first_missing_frame": 63874,
+          "recovered_frame": 63926,
+          "missing_samples": 26,
+          "missing_duration_s": 2.6,
+          "same_id": true,
+          "old_id": 3,
+          "new_id": 3
+        },
+        {
+          "actor_id": 333,
+          "first_missing_frame": 63678,
+          "recovered_frame": 63680,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 6,
+          "new_id": 6
+        },
+        {
+          "actor_id": 336,
+          "first_missing_frame": 64034,
+          "recovered_frame": 64054,
+          "missing_samples": 10,
+          "missing_duration_s": 1.0,
+          "same_id": true,
+          "old_id": 9,
+          "new_id": 9
+        },
+        {
+          "actor_id": 336,
+          "first_missing_frame": 64236,
+          "recovered_frame": 64238,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 9,
+          "new_id": 9
+        },
+        {
+          "actor_id": 337,
+          "first_missing_frame": 65284,
+          "recovered_frame": 65316,
+          "missing_samples": 16,
+          "missing_duration_s": 1.6,
+          "same_id": true,
+          "old_id": 10,
+          "new_id": 10
+        },
+        {
+          "actor_id": 337,
+          "first_missing_frame": 65320,
+          "recovered_frame": 65330,
+          "missing_samples": 5,
+          "missing_duration_s": 0.5,
+          "same_id": true,
+          "old_id": 10,
+          "new_id": 10
+        },
+        {
+          "actor_id": 337,
+          "first_missing_frame": 65332,
+          "recovered_frame": 65336,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 10,
+          "new_id": 10
+        },
+        {
+          "actor_id": 337,
+          "first_missing_frame": 65342,
+          "recovered_frame": 65344,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 10,
+          "new_id": 10
+        },
+        {
+          "actor_id": 337,
+          "first_missing_frame": 65414,
+          "recovered_frame": 65416,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 10,
+          "new_id": 10
+        },
+        {
+          "actor_id": 341,
+          "first_missing_frame": 63706,
+          "recovered_frame": 63708,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 14,
+          "new_id": 14
+        },
+        {
+          "actor_id": 342,
+          "first_missing_frame": 66230,
+          "recovered_frame": 66256,
+          "missing_samples": 13,
+          "missing_duration_s": 1.3,
+          "same_id": true,
+          "old_id": 15,
+          "new_id": 15
+        },
+        {
+          "actor_id": 342,
+          "first_missing_frame": 66276,
+          "recovered_frame": 66310,
+          "missing_samples": 17,
+          "missing_duration_s": 1.7,
+          "same_id": true,
+          "old_id": 15,
+          "new_id": 15
+        },
+        {
+          "actor_id": 342,
+          "first_missing_frame": 66402,
+          "recovered_frame": 66408,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 15,
+          "new_id": 15
+        },
+        {
+          "actor_id": 342,
+          "first_missing_frame": 66416,
+          "recovered_frame": 66418,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 15,
+          "new_id": 15
+        },
+        {
+          "actor_id": 342,
+          "first_missing_frame": 66420,
+          "recovered_frame": 66440,
+          "missing_samples": 10,
+          "missing_duration_s": 1.0,
+          "same_id": true,
+          "old_id": 15,
+          "new_id": 15
+        },
+        {
+          "actor_id": 344,
+          "first_missing_frame": 64610,
+          "recovered_frame": 64614,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 17,
+          "new_id": 17
+        },
+        {
+          "actor_id": 351,
+          "first_missing_frame": 64922,
+          "recovered_frame": 64924,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 24,
+          "new_id": 24
+        },
+        {
+          "actor_id": 359,
+          "first_missing_frame": 64600,
+          "recovered_frame": 64606,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 32,
+          "new_id": 32
+        },
+        {
+          "actor_id": 359,
+          "first_missing_frame": 64610,
+          "recovered_frame": 64630,
+          "missing_samples": 10,
+          "missing_duration_s": 1.0,
+          "same_id": true,
+          "old_id": 32,
+          "new_id": 32
+        },
+        {
+          "actor_id": 364,
+          "first_missing_frame": 63918,
+          "recovered_frame": 63920,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 37,
+          "new_id": 37
+        },
+        {
+          "actor_id": 367,
+          "first_missing_frame": 66024,
+          "recovered_frame": 66032,
+          "missing_samples": 4,
+          "missing_duration_s": 0.4,
+          "same_id": true,
+          "old_id": 40,
+          "new_id": 40
+        },
+        {
+          "actor_id": 372,
+          "first_missing_frame": 66282,
+          "recovered_frame": 66288,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 45,
+          "new_id": 45
+        },
+        {
+          "actor_id": 372,
+          "first_missing_frame": 66290,
+          "recovered_frame": 66294,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 45,
+          "new_id": 45
+        },
+        {
+          "actor_id": 372,
+          "first_missing_frame": 66338,
+          "recovered_frame": 66384,
+          "missing_samples": 23,
+          "missing_duration_s": 2.3,
+          "same_id": true,
+          "old_id": 45,
+          "new_id": 45
+        },
+        {
+          "actor_id": 372,
+          "first_missing_frame": 66488,
+          "recovered_frame": 66492,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 45,
+          "new_id": 45
+        },
+        {
+          "actor_id": 372,
+          "first_missing_frame": 66506,
+          "recovered_frame": 66512,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 45,
+          "new_id": 45
+        },
+        {
+          "actor_id": 372,
+          "first_missing_frame": 66514,
+          "recovered_frame": 66520,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 45,
+          "new_id": 45
+        },
+        {
+          "actor_id": 377,
+          "first_missing_frame": 68234,
+          "recovered_frame": 68238,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 50,
+          "new_id": 50
+        },
+        {
+          "actor_id": 378,
+          "first_missing_frame": 65022,
+          "recovered_frame": 65024,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 51,
+          "new_id": 51
+        },
+        {
+          "actor_id": 378,
+          "first_missing_frame": 65046,
+          "recovered_frame": 65048,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 51,
+          "new_id": 51
+        },
+        {
+          "actor_id": 380,
+          "first_missing_frame": 67102,
+          "recovered_frame": 67104,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 53,
+          "new_id": 53
+        },
+        {
+          "actor_id": 383,
+          "first_missing_frame": 64858,
+          "recovered_frame": 64860,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 56,
+          "new_id": 56
+        },
+        {
+          "actor_id": 383,
+          "first_missing_frame": 67428,
+          "recovered_frame": 67430,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 56,
+          "new_id": 56
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66306,
+          "recovered_frame": 66308,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66316,
+          "recovered_frame": 66368,
+          "missing_samples": 26,
+          "missing_duration_s": 2.6,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66386,
+          "recovered_frame": 66388,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66390,
+          "recovered_frame": 66394,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66398,
+          "recovered_frame": 66458,
+          "missing_samples": 30,
+          "missing_duration_s": 3.0,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66464,
+          "recovered_frame": 66472,
+          "missing_samples": 4,
+          "missing_duration_s": 0.4,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66474,
+          "recovered_frame": 66476,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66478,
+          "recovered_frame": 66480,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66514,
+          "recovered_frame": 66518,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66522,
+          "recovered_frame": 66524,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66536,
+          "recovered_frame": 66548,
+          "missing_samples": 6,
+          "missing_duration_s": 0.6,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 385,
+          "first_missing_frame": 66550,
+          "recovered_frame": 66552,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 58,
+          "new_id": 58
+        },
+        {
+          "actor_id": 388,
+          "first_missing_frame": 67654,
+          "recovered_frame": 67656,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 61,
+          "new_id": 61
+        },
+        {
+          "actor_id": 394,
+          "first_missing_frame": 65496,
+          "recovered_frame": 65498,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 67,
+          "new_id": 67
+        },
+        {
+          "actor_id": 394,
+          "first_missing_frame": 65594,
+          "recovered_frame": 65598,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 67,
+          "new_id": 67
+        },
+        {
+          "actor_id": 396,
+          "first_missing_frame": 67470,
+          "recovered_frame": 67474,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 69,
+          "new_id": 69
+        },
+        {
+          "actor_id": 396,
+          "first_missing_frame": 67480,
+          "recovered_frame": 67506,
+          "missing_samples": 13,
+          "missing_duration_s": 1.3,
+          "same_id": true,
+          "old_id": 69,
+          "new_id": 69
+        },
+        {
+          "actor_id": 396,
+          "first_missing_frame": 67798,
+          "recovered_frame": 67816,
+          "missing_samples": 9,
+          "missing_duration_s": 0.9,
+          "same_id": true,
+          "old_id": 69,
+          "new_id": 69
+        },
+        {
+          "actor_id": 396,
+          "first_missing_frame": 67856,
+          "recovered_frame": 67858,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 69,
+          "new_id": 69
+        },
+        {
+          "actor_id": 396,
+          "first_missing_frame": 67868,
+          "recovered_frame": 67870,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 69,
+          "new_id": 69
+        },
+        {
+          "actor_id": 397,
+          "first_missing_frame": 68286,
+          "recovered_frame": 68290,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 70,
+          "new_id": 70
+        },
+        {
+          "actor_id": 397,
+          "first_missing_frame": 68306,
+          "recovered_frame": 68308,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 70,
+          "new_id": 70
+        },
+        {
+          "actor_id": 397,
+          "first_missing_frame": 68332,
+          "recovered_frame": 68334,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 70,
+          "new_id": 70
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66774,
+          "recovered_frame": 66790,
+          "missing_samples": 8,
+          "missing_duration_s": 0.8,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66830,
+          "recovered_frame": 66832,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66844,
+          "recovered_frame": 66846,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66878,
+          "recovered_frame": 66882,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66886,
+          "recovered_frame": 66890,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66894,
+          "recovered_frame": 66924,
+          "missing_samples": 15,
+          "missing_duration_s": 1.5,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 398,
+          "first_missing_frame": 66928,
+          "recovered_frame": 66930,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 71,
+          "new_id": 71
+        },
+        {
+          "actor_id": 401,
+          "first_missing_frame": 67696,
+          "recovered_frame": 67698,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 74,
+          "new_id": 74
+        },
+        {
+          "actor_id": 402,
+          "first_missing_frame": 65910,
+          "recovered_frame": 65912,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 75,
+          "new_id": 75
+        },
+        {
+          "actor_id": 402,
+          "first_missing_frame": 67484,
+          "recovered_frame": 67512,
+          "missing_samples": 14,
+          "missing_duration_s": 1.4,
+          "same_id": true,
+          "old_id": 75,
+          "new_id": 75
+        },
+        {
+          "actor_id": 402,
+          "first_missing_frame": 67742,
+          "recovered_frame": 67754,
+          "missing_samples": 6,
+          "missing_duration_s": 0.6,
+          "same_id": true,
+          "old_id": 75,
+          "new_id": 75
+        },
+        {
+          "actor_id": 408,
+          "first_missing_frame": 68388,
+          "recovered_frame": 68390,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 81,
+          "new_id": 81
+        },
+        {
+          "actor_id": 408,
+          "first_missing_frame": 68400,
+          "recovered_frame": 68402,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 81,
+          "new_id": 81
+        },
+        {
+          "actor_id": 409,
+          "first_missing_frame": 66550,
+          "recovered_frame": 66560,
+          "missing_samples": 5,
+          "missing_duration_s": 0.5,
+          "same_id": true,
+          "old_id": 82,
+          "new_id": 82
+        },
+        {
+          "actor_id": 409,
+          "first_missing_frame": 66828,
+          "recovered_frame": 66832,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 82,
+          "new_id": 82
+        },
+        {
+          "actor_id": 413,
+          "first_missing_frame": 66822,
+          "recovered_frame": 66840,
+          "missing_samples": 9,
+          "missing_duration_s": 0.9,
+          "same_id": true,
+          "old_id": 86,
+          "new_id": 86
+        },
+        {
+          "actor_id": 413,
+          "first_missing_frame": 67006,
+          "recovered_frame": 67008,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 86,
+          "new_id": 86
+        },
+        {
+          "actor_id": 414,
+          "first_missing_frame": 69142,
+          "recovered_frame": 69176,
+          "missing_samples": 17,
+          "missing_duration_s": 1.7,
+          "same_id": true,
+          "old_id": 87,
+          "new_id": 87
+        },
+        {
+          "actor_id": 414,
+          "first_missing_frame": 69184,
+          "recovered_frame": 69186,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 87,
+          "new_id": 87
+        },
+        {
+          "actor_id": 414,
+          "first_missing_frame": 69192,
+          "recovered_frame": 69230,
+          "missing_samples": 19,
+          "missing_duration_s": 1.9,
+          "same_id": true,
+          "old_id": 87,
+          "new_id": 87
+        },
+        {
+          "actor_id": 414,
+          "first_missing_frame": 69284,
+          "recovered_frame": 69286,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 87,
+          "new_id": 87
+        },
+        {
+          "actor_id": 414,
+          "first_missing_frame": 69328,
+          "recovered_frame": 69336,
+          "missing_samples": 4,
+          "missing_duration_s": 0.4,
+          "same_id": true,
+          "old_id": 87,
+          "new_id": 87
+        },
+        {
+          "actor_id": 417,
+          "first_missing_frame": 69432,
+          "recovered_frame": 69434,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 91,
+          "new_id": 91
+        },
+        {
+          "actor_id": 418,
+          "first_missing_frame": 67532,
+          "recovered_frame": 67534,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 92,
+          "new_id": 92
+        },
+        {
+          "actor_id": 421,
+          "first_missing_frame": 68900,
+          "recovered_frame": 68902,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 95,
+          "new_id": 95
+        },
+        {
+          "actor_id": 429,
+          "first_missing_frame": 69204,
+          "recovered_frame": 69210,
+          "missing_samples": 3,
+          "missing_duration_s": 0.3,
+          "same_id": true,
+          "old_id": 103,
+          "new_id": 103
+        },
+        {
+          "actor_id": 429,
+          "first_missing_frame": 69268,
+          "recovered_frame": 69294,
+          "missing_samples": 13,
+          "missing_duration_s": 1.3,
+          "same_id": true,
+          "old_id": 103,
+          "new_id": 103
+        },
+        {
+          "actor_id": 435,
+          "first_missing_frame": 68958,
+          "recovered_frame": 68960,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 109,
+          "new_id": 109
+        },
+        {
+          "actor_id": 439,
+          "first_missing_frame": 69426,
+          "recovered_frame": 69428,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 113,
+          "new_id": 113
+        },
+        {
+          "actor_id": 444,
+          "first_missing_frame": 69256,
+          "recovered_frame": 69260,
+          "missing_samples": 2,
+          "missing_duration_s": 0.2,
+          "same_id": true,
+          "old_id": 118,
+          "new_id": 118
+        },
+        {
+          "actor_id": 444,
+          "first_missing_frame": 69324,
+          "recovered_frame": 69326,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 118,
+          "new_id": 118
+        },
+        {
+          "actor_id": 450,
+          "first_missing_frame": 68602,
+          "recovered_frame": 68604,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 124,
+          "new_id": 124
+        },
+        {
+          "actor_id": 454,
+          "first_missing_frame": 68520,
+          "recovered_frame": 68522,
+          "missing_samples": 1,
+          "missing_duration_s": 0.1,
+          "same_id": true,
+          "old_id": 128,
+          "new_id": 128
+        }
+      ]
+    },
+    "signal_cycles": {
+      "935311": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 66164,
+            "state": "Green"
+          },
+          {
+            "frame": 66324,
+            "state": "Yellow"
+          },
+          {
+            "frame": 66366,
+            "state": "Red"
+          },
+          {
+            "frame": 69068,
+            "state": "Green"
+          },
+          {
+            "frame": 69228,
+            "state": "Yellow"
+          },
+          {
+            "frame": 69270,
+            "state": "Red"
+          }
+        ]
+      },
+      "935306": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 65922,
+            "state": "Green"
+          },
+          {
+            "frame": 66082,
+            "state": "Yellow"
+          },
+          {
+            "frame": 66124,
+            "state": "Red"
+          },
+          {
+            "frame": 68826,
+            "state": "Green"
+          },
+          {
+            "frame": 68986,
+            "state": "Yellow"
+          },
+          {
+            "frame": 69028,
+            "state": "Red"
+          }
+        ]
+      },
+      "935302": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 65680,
+            "state": "Green"
+          },
+          {
+            "frame": 65840,
+            "state": "Yellow"
+          },
+          {
+            "frame": 65882,
+            "state": "Red"
+          },
+          {
+            "frame": 68584,
+            "state": "Green"
+          },
+          {
+            "frame": 68744,
+            "state": "Yellow"
+          },
+          {
+            "frame": 68786,
+            "state": "Red"
+          }
+        ]
+      },
+      "935304": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 65438,
+            "state": "Green"
+          },
+          {
+            "frame": 65598,
+            "state": "Yellow"
+          },
+          {
+            "frame": 65640,
+            "state": "Red"
+          },
+          {
+            "frame": 68342,
+            "state": "Green"
+          },
+          {
+            "frame": 68502,
+            "state": "Yellow"
+          },
+          {
+            "frame": 68544,
+            "state": "Red"
+          }
+        ]
+      },
+      "935305": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 65196,
+            "state": "Green"
+          },
+          {
+            "frame": 65356,
+            "state": "Yellow"
+          },
+          {
+            "frame": 65398,
+            "state": "Red"
+          },
+          {
+            "frame": 68100,
+            "state": "Green"
+          },
+          {
+            "frame": 68260,
+            "state": "Yellow"
+          },
+          {
+            "frame": 68302,
+            "state": "Red"
+          }
+        ]
+      },
+      "935301": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 64954,
+            "state": "Green"
+          },
+          {
+            "frame": 65114,
+            "state": "Yellow"
+          },
+          {
+            "frame": 65156,
+            "state": "Red"
+          },
+          {
+            "frame": 67858,
+            "state": "Green"
+          },
+          {
+            "frame": 68018,
+            "state": "Yellow"
+          },
+          {
+            "frame": 68060,
+            "state": "Red"
+          }
+        ]
+      },
+      "935303": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 64712,
+            "state": "Green"
+          },
+          {
+            "frame": 64872,
+            "state": "Yellow"
+          },
+          {
+            "frame": 64914,
+            "state": "Red"
+          },
+          {
+            "frame": 67616,
+            "state": "Green"
+          },
+          {
+            "frame": 67776,
+            "state": "Yellow"
+          },
+          {
+            "frame": 67818,
+            "state": "Red"
+          }
+        ]
+      },
+      "935310": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 64470,
+            "state": "Green"
+          },
+          {
+            "frame": 64630,
+            "state": "Yellow"
+          },
+          {
+            "frame": 64672,
+            "state": "Red"
+          },
+          {
+            "frame": 67374,
+            "state": "Green"
+          },
+          {
+            "frame": 67534,
+            "state": "Yellow"
+          },
+          {
+            "frame": 67576,
+            "state": "Red"
+          }
+        ]
+      },
+      "935300": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 64228,
+            "state": "Green"
+          },
+          {
+            "frame": 64388,
+            "state": "Yellow"
+          },
+          {
+            "frame": 64430,
+            "state": "Red"
+          },
+          {
+            "frame": 67132,
+            "state": "Green"
+          },
+          {
+            "frame": 67292,
+            "state": "Yellow"
+          },
+          {
+            "frame": 67334,
+            "state": "Red"
+          }
+        ]
+      },
+      "935309": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 63986,
+            "state": "Green"
+          },
+          {
+            "frame": 64146,
+            "state": "Yellow"
+          },
+          {
+            "frame": 64188,
+            "state": "Red"
+          },
+          {
+            "frame": 66890,
+            "state": "Green"
+          },
+          {
+            "frame": 67050,
+            "state": "Yellow"
+          },
+          {
+            "frame": 67092,
+            "state": "Red"
+          }
+        ]
+      },
+      "935308": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 6,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Red"
+          },
+          {
+            "frame": 63744,
+            "state": "Green"
+          },
+          {
+            "frame": 63904,
+            "state": "Yellow"
+          },
+          {
+            "frame": 63946,
+            "state": "Red"
+          },
+          {
+            "frame": 66648,
+            "state": "Green"
+          },
+          {
+            "frame": 66808,
+            "state": "Yellow"
+          },
+          {
+            "frame": 66850,
+            "state": "Red"
+          }
+        ]
+      },
+      "935307": {
+        "states_seen": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "transitions": 7,
+        "complete_cycle_observed": true,
+        "changes": [
+          {
+            "frame": 63504,
+            "state": "Green"
+          },
+          {
+            "frame": 63662,
+            "state": "Yellow"
+          },
+          {
+            "frame": 63704,
+            "state": "Red"
+          },
+          {
+            "frame": 66406,
+            "state": "Green"
+          },
+          {
+            "frame": 66566,
+            "state": "Yellow"
+          },
+          {
+            "frame": 66608,
+            "state": "Red"
+          },
+          {
+            "frame": 69310,
+            "state": "Green"
+          },
+          {
+            "frame": 69470,
+            "state": "Yellow"
+          }
+        ]
+      }
+    },
+    "cleanup": {
+      "remaining_vehicles": 0,
+      "world_settings_restored": true
+    },
+    "performance_after_first_target": {
+      "frames": 2700,
+      "wall_s": 218.38379732938483,
+      "output_fps": 12.363554590671544,
+      "callback_to_publish_p95_ms": 110.53727676626292
+    }
+  },
+  "tracking_regressions": {
+    "scope": "Eight development/regression sequences; cached detections and JPEG appearance, not untouched holdouts. Replay timing is not online FPS.",
+    "total_frames": 16650,
+    "runs": [
+      {
+        "capture": "hover-kalman-online-20261017-seed551",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-kalman-online-20261017-seed551/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 3000,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.09831975134940711,
+        "speed_coverage": 0.9884131546008237
+      },
+      {
+        "capture": "hover-fixes-online-20261017-seed555",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-online-20261017-seed555/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 3000,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.13254418571909105,
+        "speed_coverage": 0.9860324650811627
+      },
+      {
+        "capture": "hover-fixes-online-20261017-seed557",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-online-20261017-seed557/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 3000,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.12052360015375226,
+        "speed_coverage": 0.9860527842024722
+      },
+      {
+        "capture": "hover-fixes-online-20261017-seed557-fixed",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-online-20261017-seed557-fixed/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 3000,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.12114173187629104,
+        "speed_coverage": 0.9859060449581094
+      },
+      {
+        "capture": "hover-live50-final-20261015",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-live50-final-20261015/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 600,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.16332663014471757,
+        "speed_coverage": 0.9599878488044091
+      },
+      {
+        "capture": "hover-live50-verified-20261015",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-live50-verified-20261015/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 600,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.17643111357214922,
+        "speed_coverage": 0.9765689289271947
+      },
+      {
+        "capture": "hover-fixes-smoke2-20261017",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-smoke2-20261017/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 450,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.2157296052656796,
+        "speed_coverage": 0.9667543803350235
+      },
+      {
+        "capture": "hover-fixes-online-20261017-seed557-v9",
+        "report": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/hover-fixes-online-20261017-seed557-v9/tracking-fix-v11/REPORT.html",
+        "source_sha256": "134b039d537936e3c78222a4589894b6a47d9f12903405d9b1eb3438df0ae719",
+        "frames": 3000,
+        "switches": 0,
+        "fragments": 0,
+        "current_mae_m_s": 0.12099006044726796,
+        "speed_coverage": 0.9860388090363424
+      }
+    ]
+  },
+  "unit_tests_passed": 46,
+  "scope": "Finite same-map hover validation. Shared GPU; no arbitrary-occlusion or real-drone guarantee."
+}

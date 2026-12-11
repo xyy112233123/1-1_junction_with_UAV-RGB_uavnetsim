@@ -1,0 +1,10 @@
+{
+  "scripts/j353_cooperative.py": {
+    "before_sha256": "1fecab9c7103daaf0c51b34d9bb08be1c13d16b5a569884882bca700200c1815",
+    "after_sha256": "4fb2c4f7fa151fe797804902ba26b03bfc0d87536e72f03775b62b131c631320"
+  },
+  "scripts/j353_network.py": {
+    "before_sha256": "17683e2c16747c11ea19b9f571857376ae4de10e841bd3684c96eb5ff671b502",
+    "after_sha256": "6bf8e55a78e161f9826ff83c9918d26fba0309ecaf68bba949e6e0ec9a7cdf69"
+  }
+}

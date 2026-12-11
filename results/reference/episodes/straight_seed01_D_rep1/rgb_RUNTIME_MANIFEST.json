@@ -1,0 +1,23 @@
+{
+  "executable": "/ssd/xyy/for_sumo/experiments/tshub_uav_1x1/.venv/bin/python",
+  "python": "3.10.20",
+  "sys_path": [
+    "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_uavnetsim_20261210_01/implementation",
+    "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_uavnetsim_20261210_01/implementation",
+    "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_uavnetsim_20261210_01/implementation/TransSimHub",
+    "/home/xyy/miniconda3/envs/simworld/lib/python310.zip",
+    "/home/xyy/miniconda3/envs/simworld/lib/python3.10",
+    "/home/xyy/miniconda3/envs/simworld/lib/python3.10/lib-dynload",
+    "/ssd/xyy/for_sumo/experiments/tshub_uav_1x1/.venv/lib/python3.10/site-packages",
+    "/ssd/xyy/for_sumo/experiments/tshub_uav_1x1/TransSimHub"
+  ],
+  "module_files": {
+    "cv2": "/ssd/xyy/for_sumo/experiments/tshub_uav_1x1/.venv/lib/python3.10/site-packages/cv2/__init__.py",
+    "numpy": "/ssd/xyy/for_sumo/experiments/tshub_uav_1x1/.venv/lib/python3.10/site-packages/numpy/__init__.py",
+    "perception_rgb_only": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_uavnetsim_20261210_01/implementation/perception_rgb_only.py",
+    "tshub": "/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_uavnetsim_20261210_01/implementation/TransSimHub/tshub/__init__.py",
+    "PIL": "/ssd/xyy/for_sumo/experiments/tshub_uav_1x1/.venv/lib/python3.10/site-packages/PIL/__init__.py"
+  },
+  "numpy_version": "2.2.6",
+  "opencv_version": "5.0.0"
+}

@@ -1,0 +1,356 @@
+{
+  "date": "2026-10-13",
+  "baseline_commit": "e0126811a9fbfea0138cd2c609ef139c6824b5da",
+  "replay": {
+    "artifacts": "artifacts/ccsp-stage4-replay-6cars",
+    "trace_manifest": {
+      "schema": "ccsp.fixed-replay.v1",
+      "source": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/ccsp-stage3-scale-pass/6cars-seed353-application",
+      "source_sha256": {
+        "result.json": "d20cb2c010781318c08fbfeb1fec82b5d4955da81a3705d031c8827f70404c98",
+        "frames.jsonl": "02d4cd08878f8544b7d29a2f29799fce2056d2c55f5467f433920f758455e3ad",
+        "communication.jsonl": "87fcb616646b59e7886479ef42e75b037989afa43d5338cb818a0d400a949e0b"
+      },
+      "trace_sha256": "03c289a4e738842721a7a3b25085a296cdb22b6fa50a05f8295cfe2add60dd22",
+      "scene_manifest_sha256": "dd3a342af05ecf641f7caf6249014587a0c045d4d09c4e270b188dd00ebbee9e",
+      "frames": 240,
+      "offered_recipient_messages": 821,
+      "duration_s": 12.0,
+      "positions": "recorded vehicle positions; drone held at recorded initial position; fixed virtual RSU/signal antennas",
+      "scope": "Exogenous traffic including recorded ACKs; no commands executed, no new ACKs generated. Not a traffic-control benefit experiment."
+    },
+    "audit": {
+      "passed": true,
+      "trace_sha256": "03c289a4e738842721a7a3b25085a296cdb22b6fa50a05f8295cfe2add60dd22",
+      "submission_sha256": "42b08d8e07a35e8015baf76d0fbb73ce15cc6ef4cf6aff856bfaae88ab754cc8",
+      "cases": [
+        {
+          "case": "seed353-application",
+          "passed": true,
+          "offered": 821,
+          "verified_deliveries": 821,
+          "errors": []
+        },
+        {
+          "case": "seed353-uavnetsim",
+          "passed": true,
+          "offered": 821,
+          "verified_deliveries": 816,
+          "errors": []
+        },
+        {
+          "case": "seed353-outage",
+          "passed": true,
+          "offered": 821,
+          "verified_deliveries": 0,
+          "errors": []
+        }
+      ],
+      "scope": "identical position/traffic trace and recipient offers; no vehicle control or causal ACK execution during replay"
+    },
+    "cases": [
+      {
+        "backend": "application",
+        "seed": 353,
+        "trace_sha256": "03c289a4e738842721a7a3b25085a296cdb22b6fa50a05f8295cfe2add60dd22",
+        "submitted_sha256": "42b08d8e07a35e8015baf76d0fbb73ce15cc6ef4cf6aff856bfaae88ab754cc8",
+        "offered": 821,
+        "delivered": 821,
+        "delivery_ratio": 1.0,
+        "terminal_counts": {
+          "delivered": 821
+        },
+        "latency_s": {
+          "n": 821,
+          "mean": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "command_offered": 60,
+        "timely_command_opportunities": 60,
+        "tail_deliveries": 0,
+        "trace_s": 12.0,
+        "drain_end_s": 12.0,
+        "wall_s": 0.009131645085290074
+      },
+      {
+        "backend": "outage",
+        "seed": 353,
+        "trace_sha256": "03c289a4e738842721a7a3b25085a296cdb22b6fa50a05f8295cfe2add60dd22",
+        "submitted_sha256": "42b08d8e07a35e8015baf76d0fbb73ce15cc6ef4cf6aff856bfaae88ab754cc8",
+        "offered": 821,
+        "delivered": 0,
+        "delivery_ratio": 0.0,
+        "terminal_counts": {
+          "expired": 821
+        },
+        "latency_s": {
+          "n": 0,
+          "mean": null,
+          "p95": null,
+          "max": null
+        },
+        "command_offered": 60,
+        "timely_command_opportunities": 0,
+        "tail_deliveries": 0,
+        "trace_s": 12.0,
+        "drain_end_s": 25.1,
+        "wall_s": 117.72597441310063
+      },
+      {
+        "backend": "uavnetsim",
+        "seed": 353,
+        "trace_sha256": "03c289a4e738842721a7a3b25085a296cdb22b6fa50a05f8295cfe2add60dd22",
+        "submitted_sha256": "42b08d8e07a35e8015baf76d0fbb73ce15cc6ef4cf6aff856bfaae88ab754cc8",
+        "offered": 821,
+        "delivered": 816,
+        "delivery_ratio": 0.9939098660170523,
+        "terminal_counts": {
+          "delivered": 816,
+          "expired": 5
+        },
+        "latency_s": {
+          "n": 816,
+          "mean": 0.058700980392156835,
+          "p95": 0.05000000000000071,
+          "max": 0.6500000000000004
+        },
+        "command_offered": 60,
+        "timely_command_opportunities": 60,
+        "tail_deliveries": 0,
+        "trace_s": 12.0,
+        "drain_end_s": 12.0,
+        "wall_s": 102.35154720814899
+      }
+    ]
+  },
+  "control": {
+    "artifacts": "artifacts/ccsp-stage4-control",
+    "audit": {
+      "passed": true,
+      "cases": [
+        {
+          "case": "3cars-seed353-passive",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 2085,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed353-application",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 2383,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed353-uavnetsim",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 2372,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed353-outage",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 0,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed354-passive",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 2410,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed354-application",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 2774,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed354-uavnetsim",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 2766,
+          "peak_vehicles": 3,
+          "errors": []
+        },
+        {
+          "case": "3cars-seed354-outage",
+          "passed": true,
+          "frames": 1200,
+          "deliveries_verified": 0,
+          "peak_vehicles": 3,
+          "errors": []
+        }
+      ],
+      "paired_spawn_checks": [
+        {
+          "cars": 3,
+          "seed": 353,
+          "identical_spawn_records_excluding_actor_ids": true
+        },
+        {
+          "cars": 3,
+          "seed": 354,
+          "identical_spawn_records_excluding_actor_ids": true
+        }
+      ],
+      "paired_comparison_ready": true,
+      "passed_scope": "case integrity only; paired_comparison_ready additionally requires matched spawn records",
+      "scope": "matching demand is checked; trajectories and commands may diverge under closed-loop control"
+    },
+    "evaluation": {
+      "paired": [
+        {
+          "cars": 3,
+          "seed": 353,
+          "horizon_s": 60.0,
+          "arms": {
+            "application": {
+              "completed": 1,
+              "censored": 2,
+              "restricted_mean_time_in_system_s": 48.26666666666667,
+              "stopped_vehicle_s": 102.0,
+              "stopped_s_per_entrant": 34.0,
+              "stopped_s_reduction_vs_passive": 2.5,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 145,
+              "signal_timing_applied": 4,
+              "wall_s": 31.14795818296261
+            },
+            "outage": {
+              "completed": 1,
+              "censored": 2,
+              "restricted_mean_time_in_system_s": 48.28333333333333,
+              "stopped_vehicle_s": 104.30000000000001,
+              "stopped_s_per_entrant": 34.76666666666667,
+              "stopped_s_reduction_vs_passive": 0.19999999999998863,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 0,
+              "signal_timing_applied": 0,
+              "wall_s": 165.1599431061186
+            },
+            "passive": {
+              "completed": 1,
+              "censored": 2,
+              "restricted_mean_time_in_system_s": 48.28333333333333,
+              "stopped_vehicle_s": 104.5,
+              "stopped_s_per_entrant": 34.833333333333336,
+              "stopped_s_reduction_vs_passive": 0.0,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 0,
+              "signal_timing_applied": 0,
+              "wall_s": 31.2617926299572
+            },
+            "uavnetsim": {
+              "completed": 1,
+              "censored": 2,
+              "restricted_mean_time_in_system_s": 48.28333333333333,
+              "stopped_vehicle_s": 102.10000000000001,
+              "stopped_s_per_entrant": 34.03333333333334,
+              "stopped_s_reduction_vs_passive": 2.3999999999999915,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 143,
+              "signal_timing_applied": 2,
+              "wall_s": 382.62730599893257
+            }
+          }
+        },
+        {
+          "cars": 3,
+          "seed": 354,
+          "horizon_s": 60.0,
+          "arms": {
+            "application": {
+              "completed": 0,
+              "censored": 3,
+              "restricted_mean_time_in_system_s": 59.0,
+              "stopped_vehicle_s": 151.15,
+              "stopped_s_per_entrant": 50.38333333333333,
+              "stopped_s_reduction_vs_passive": 3.5,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 177,
+              "signal_timing_applied": 5,
+              "wall_s": 30.011024547973648
+            },
+            "outage": {
+              "completed": 0,
+              "censored": 3,
+              "restricted_mean_time_in_system_s": 59.0,
+              "stopped_vehicle_s": 154.60000000000002,
+              "stopped_s_per_entrant": 51.53333333333334,
+              "stopped_s_reduction_vs_passive": 0.04999999999998295,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 0,
+              "signal_timing_applied": 0,
+              "wall_s": 181.98524450603873
+            },
+            "passive": {
+              "completed": 0,
+              "censored": 3,
+              "restricted_mean_time_in_system_s": 59.0,
+              "stopped_vehicle_s": 154.65,
+              "stopped_s_per_entrant": 51.550000000000004,
+              "stopped_s_reduction_vs_passive": 0.0,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 0,
+              "signal_timing_applied": 0,
+              "wall_s": 29.985317872837186
+            },
+            "uavnetsim": {
+              "completed": 0,
+              "censored": 3,
+              "restricted_mean_time_in_system_s": 59.0,
+              "stopped_vehicle_s": 151.15,
+              "stopped_s_per_entrant": 50.38333333333333,
+              "stopped_s_reduction_vs_passive": 3.5,
+              "completed_delta_vs_passive": 0,
+              "vehicle_speed_applied": 175,
+              "signal_timing_applied": 3,
+              "wall_s": 454.53882908215746
+            }
+          }
+        }
+      ],
+      "audit_passed": true,
+      "scope": "Descriptive finite-horizon vehicle-state control evaluation, no image input. Positive stopped_s_reduction means less stopping; not statistical evidence or an uncensored travel-time estimate.",
+      "limitations": [
+        "Limited seeds and fixed cohort; no ongoing arrivals",
+        "Right-censored trips remain in denominator",
+        "Trajectories/messages may differ under closed-loop control; only demand is fixed",
+        "Collision safety and perception benefits not evaluated",
+        "Radio geometry/materials not calibrated to measurements"
+      ]
+    }
+  },
+  "artifact_sha256": {
+    "artifacts/ccsp-stage4-replay-6cars/request.json": "416b22aadcd582fc8b27049616b4c09c265eaaf2fe8ae4cec1653b4d53174a5f",
+    "artifacts/ccsp-stage4-replay-6cars/audit.json": "d518196772768e68dd2692578b13f1d81abf2dd87c2cfcbb0ef22fdf66972ce8",
+    "artifacts/ccsp-stage4-control/request.json": "9579d591a2bc34ae0d0b56f2b2a806b37987bfc2e8ce8eba09993e9765bb36e6",
+    "artifacts/ccsp-stage4-control/audit.json": "7f7071f7047977424df7c5aa623f74032adc7bfd0e187056311888aff19d30e4",
+    "artifacts/ccsp-stage4-control/control_evaluation.json": "5d6f992c1b8c78641b1dfb90532b833c348735791c69b698a258dcfc015d2a18"
+  },
+  "tests": {
+    "uavnetsim_passed": 47,
+    "ccsp_network_bus_passed": 7,
+    "new_replay_and_demand_tests": 8
+  },
+  "cleanup": {
+    "owned_engine_stopped": true,
+    "ports_2000_41451_8765_closed": true,
+    "patch_install_check": "Already installed"
+  },
+  "conclusion": "Identical-input replay verified network performance. Fixed-demand RF control slightly reduced stopped vehicle-seconds but did not improve completion count or restricted mean time in system in either 60-second trial; no demonstrated traffic-efficiency benefit.",
+  "scope": "One 12-second six-car traffic trace, one radio seed; two 60-second three-car control seeds. No image observations, complete signal-cycle coverage, collision validation or measured RF calibration."
+}

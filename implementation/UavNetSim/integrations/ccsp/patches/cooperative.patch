@@ -1,0 +1,150 @@
+--- a/scripts/j353_cooperative.py
++++ b/scripts/j353_cooperative.py
+@@ -12 +12 @@
+-    def __init__(self, config, output, port=35355, delay_s=0, loss=0, seed=353, passive=False):
++    def __init__(self, config, output, port=35355, delay_s=0, loss=0, seed=353, passive=False, network_options=None):
+@@ -13,0 +14 @@
++        self.network_options = network_options
+@@ -16 +17,8 @@
+-            self.bus = Bus(port,self.file,delay_s,loss,seed)
++            if network_options:
++                import sys
++                from pathlib import Path
++                sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'integrations/uavnetsim'))
++                from cooperative_backend import create_bus
++                self.bus = create_bus(Bus,port,self.file,output,network_options)
++            else:
++                self.bus = Bus(port,self.file,delay_s,loss,seed)
+@@ -68 +76 @@
+-        self.thread.join(15)
++        self.thread.join(120 if self.network_options else 15)
+@@ -76,0 +85,2 @@
++        direct_outstanding, drone_vehicle_states = {}, {}
++        direct_ack_latency_total = 0.0
+@@ -81,0 +92,4 @@
++                 'direct_state_sent':0,'direct_state_received':0,
++                 'direct_ack_sent':0,'direct_ack_received':0,
++                 'direct_state_missing_ack':0,'direct_ack_ignored':0,
++                 'direct_ack_latency_mean_s':None,'direct_ack_latency_max_s':None,
+@@ -90,0 +105,2 @@
++            if self.network_options:
++                self.bus.start(world,tm,self.config)
+@@ -112 +128,2 @@
+-                now = world.get_snapshot().timestamp.elapsed_seconds
++                frame = self.bus.tick() if self.network_options else world.get_snapshot()
++                now = frame.timestamp.elapsed_seconds
+@@ -117 +134,2 @@
+-                live = {a.id:a for a in actors if a.is_alive}
++                live = {a.id:a for a in actors if a.is_alive and
++                        (not self.network_options or frame.find(a.id) is not None)}
+@@ -128,0 +147 @@
++                        drone_vehicle_states.pop(name,None)
+@@ -135,0 +155,2 @@
++                if self.network_options:
++                    self.bus.sample(frame,live)
+@@ -153,0 +175,29 @@
++                            elif kind == 'vehicle.state' and name == 'drone_1' and msg['source'].startswith('vehicle_'):
++                                drone_vehicle_states[msg['source']] = {
++                                    'payload':payload,'message_id':msg['message_id'],
++                                    'receive_sim_time_s':now}
++                                stats['direct_state_received'] += 1
++                                self.bus.record('app_vehicle_state_received', message_id=msg['message_id'],
++                                                source=msg['source'], destination=name,
++                                                sample_sim_time_s=msg['sample_sim_time_s'],
++                                                sim_time_s=now, payload=payload)
++                                node.send('vehicle.state.ack',msg['source'],
++                                          {'ack_for':msg['message_id'],'status':'received',
++                                           'drone_receive_sim_time_s':now},now,ttl=1)
++                                stats['direct_ack_sent'] += 1
++                            elif kind == 'vehicle.state.ack' and name in vehicles and msg['source'] == 'drone_1':
++                                original = direct_outstanding.pop(payload.get('ack_for'),None)
++                                if original is None or original[0] != name or payload.get('status') != 'received':
++                                    stats['direct_ack_ignored'] += 1
++                                    continue
++                                latency = now-original[1]
++                                direct_ack_latency_total += latency
++                                stats['direct_ack_received'] += 1
++                                stats['direct_ack_latency_mean_s'] = direct_ack_latency_total/stats['direct_ack_received']
++                                stats['direct_ack_latency_max_s'] = max(
++                                    stats['direct_ack_latency_max_s'] or 0,latency)
++                                self.bus.record('app_vehicle_state_ack_received',
++                                                message_id=msg['message_id'], ack_for=payload['ack_for'],
++                                                source='drone_1', destination=name,
++                                                sim_time_s=now, round_trip_latency_s=latency,
++                                                drone_receive_sim_time_s=payload['drone_receive_sim_time_s'])
+@@ -195,0 +246,6 @@
++                for message_id,(source,send_time) in list(direct_outstanding.items()):
++                    if now-send_time > 3:
++                        direct_outstanding.pop(message_id)
++                        stats['direct_state_missing_ack'] += 1
++                        self.bus.record('app_vehicle_state_missing_ack',message_id=message_id,
++                                        source=source,destination='drone_1',sim_time_s=now)
+@@ -219,6 +275,9 @@
+-                        nodes[name].send('vehicle.state','rsu_353',
+-                            {'actor_id':actor.id,'xyz':[loc.x,loc.y,loc.z],
+-                             'speed_m_s':velocity.length(),'heading_deg':actor.get_transform().rotation.yaw,
+-                             'movement':record['movement'],'in_road':record['in_road'],
+-                             'in_lane':record['in_lane'],'distance_to_stop_m':-along,
+-                             'on_approach':inbound,'base_speed_difference_pct':baselines[name]},now,ttl=1)
++                        state = {'actor_id':actor.id,'xyz':[loc.x,loc.y,loc.z],
++                                 'speed_m_s':velocity.length(),'heading_deg':actor.get_transform().rotation.yaw,
++                                 'movement':record['movement'],'in_road':record['in_road'],
++                                 'in_lane':record['in_lane'],'distance_to_stop_m':-along,
++                                 'on_approach':inbound,'base_speed_difference_pct':baselines[name]}
++                        nodes[name].send('vehicle.state','rsu_353',state,now,ttl=1)
++                        message_id = nodes[name].send('vehicle.state','drone_1',state,now,ttl=1)
++                        direct_outstanding[message_id] = (name,now)
++                        stats['direct_state_sent'] += 1
+@@ -278 +337,6 @@
+-                            'current_vehicle_nodes':len(vehicles),'last_sim_time_s':now}
++                            'current_vehicle_nodes':len(vehicles),'last_sim_time_s':now,
++                            'direct_pending_acks':len(direct_outstanding),
++                            'drone_vehicle_states':copy.deepcopy(drone_vehicle_states)}
++                if self.network_options and self.bus.latest:
++                    snapshot['network_metrics'] = self.bus.latest['metrics']
++                    snapshot['network_active_nodes'] = self.bus.latest['active_nodes']
+@@ -306 +370,5 @@
+-            self.bus.close()
++            try:
++                self.bus.close()
++            except Exception as exc:
++                cleanup_errors.append(repr(exc))
++                self.error = self.error or repr(exc)
+@@ -312,0 +381,2 @@
++                self.report['direct_pending_acks'] = len(direct_outstanding)
++                self.report['drone_vehicle_states'] = copy.deepcopy(drone_vehicle_states)
+--- a/scripts/j353_network.py
++++ b/scripts/j353_network.py
+@@ -109 +109,2 @@
+-            return kind in ('vehicle.state','command.ack') and destination == 'rsu_353'
++            return ((kind in ('vehicle.state','command.ack') and destination == 'rsu_353') or
++                    (kind == 'vehicle.state' and destination == 'drone_1'))
+@@ -111 +112,2 @@
+-            return kind in ('drone.observation','command.ack') and destination == 'rsu_353'
++            return ((kind in ('drone.observation','command.ack') and destination == 'rsu_353') or
++                    (kind == 'vehicle.state.ack' and destination.startswith('vehicle_')))
+@@ -252,0 +255 @@
++        return f'{self.name}:{self.seq}'
+--- a/scripts/junction353_comm_count.py
++++ b/scripts/junction353_comm_count.py
+@@ -287,0 +288,4 @@
++    parser.add_argument('--comm-backend', choices=['application','uavnetsim'], default='application')
++    parser.add_argument('--comm-scene', type=Path, help='exported CCSP scene.xml with ccsp_manifest.json')
++    parser.add_argument('--comm-samples', type=int, default=10000)
++    parser.add_argument('--comm-tx-power-w', type=float, default=None)
+@@ -294,0 +299,5 @@
++    if args.comm_backend == 'uavnetsim':
++        if not args.traffic or args.no_cooperative or args.comm_scene is None:
++            parser.error('uavnetsim requires --traffic, --comm-scene and cooperative mode')
++        if args.comm_delay_ms or args.comm_loss:
++            parser.error('uavnetsim uses radio delivery; application delay/loss must be zero')
+@@ -394,2 +403,7 @@
+-                                                  args.comm_loss,args.comm_seed,args.comm_passive)
+-                report['communication'] = 'bidirectional TCP application nodes plus legacy telemetry; no RF model'
++                                                  args.comm_loss,args.comm_seed,args.comm_passive,
++                                                  network_options=({'scene':str(args.comm_scene),
++                                                    'samples':args.comm_samples,'seed':args.comm_seed,
++                                                    'tx_power_w':args.comm_tx_power_w}
++                                                    if args.comm_backend=='uavnetsim' else None))
++                report['communication'] = ('UavNetSim online RF cooperative nodes; legacy telemetry unchanged'
++                    if args.comm_backend=='uavnetsim' else 'bidirectional TCP application nodes plus legacy telemetry; no RF model')

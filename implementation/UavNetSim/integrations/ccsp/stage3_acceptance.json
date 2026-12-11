@@ -1,0 +1,299 @@
+{
+  "date": "2026-10-12",
+  "baseline_commit": "fe886ba",
+  "samples_per_source": 1000,
+  "fixed_delta_seconds": 0.05,
+  "tests": {
+    "uavnetsim_passed": 39,
+    "ccsp_network_bus_passed": 7
+  },
+  "groups": [
+    {
+      "artifacts": "artifacts/ccsp-stage3-small-pass",
+      "request_sha256": "488ef44c37e43a34eea2c2dc6b5f653bd6114f17dc42417cb22142bb2a068b8f",
+      "audit": {
+        "passed": true,
+        "cases": [
+          {
+            "case": "3cars-seed353-application",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 534,
+            "peak_vehicles": 3,
+            "errors": []
+          },
+          {
+            "case": "3cars-seed353-uavnetsim",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 526,
+            "peak_vehicles": 3,
+            "errors": []
+          },
+          {
+            "case": "3cars-seed353-outage",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 0,
+            "peak_vehicles": 3,
+            "errors": []
+          },
+          {
+            "case": "3cars-seed354-application",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 534,
+            "peak_vehicles": 3,
+            "errors": []
+          },
+          {
+            "case": "3cars-seed354-uavnetsim",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 525,
+            "peak_vehicles": 3,
+            "errors": []
+          },
+          {
+            "case": "3cars-seed354-outage",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 0,
+            "peak_vehicles": 3,
+            "errors": []
+          }
+        ],
+        "paired_spawn_checks": [
+          {
+            "cars": 3,
+            "seed": 353,
+            "identical_spawn_records_excluding_actor_ids": true
+          },
+          {
+            "cars": 3,
+            "seed": 354,
+            "identical_spawn_records_excluding_actor_ids": true
+          }
+        ],
+        "paired_comparison_ready": true,
+        "passed_scope": "case integrity only; paired_comparison_ready additionally requires matched spawn records",
+        "scope": "matching demand is checked; trajectories and commands may diverge under closed-loop control"
+      },
+      "cases": [
+        {
+          "backend": "application",
+          "cars": 3,
+          "seed": 353,
+          "simulated_s": 12.0,
+          "compute_wall_s": 6.648824765114114,
+          "total_wall_s": 7.655020078876987,
+          "real_time_factor": 1.8048302405205658,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 534,
+          "expired": 0,
+          "applied_acks": 38
+        },
+        {
+          "backend": "outage",
+          "cars": 3,
+          "seed": 353,
+          "simulated_s": 12.0,
+          "compute_wall_s": 31.469905946869403,
+          "total_wall_s": 34.623784891096875,
+          "real_time_factor": 0.38131667823410664,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 0,
+          "expired": 411,
+          "applied_acks": 0
+        },
+        {
+          "backend": "uavnetsim",
+          "cars": 3,
+          "seed": 353,
+          "simulated_s": 12.0,
+          "compute_wall_s": 51.10935551393777,
+          "total_wall_s": 54.38628699420951,
+          "real_time_factor": 0.2347906734360511,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 526,
+          "expired": 0,
+          "applied_acks": 34
+        },
+        {
+          "backend": "application",
+          "cars": 3,
+          "seed": 354,
+          "simulated_s": 12.0,
+          "compute_wall_s": 7.115738647989929,
+          "total_wall_s": 7.912858014926314,
+          "real_time_factor": 1.6864025779515932,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 534,
+          "expired": 0,
+          "applied_acks": 38
+        },
+        {
+          "backend": "outage",
+          "cars": 3,
+          "seed": 354,
+          "simulated_s": 12.0,
+          "compute_wall_s": 29.901663437020034,
+          "total_wall_s": 32.832875018939376,
+          "real_time_factor": 0.4013154661202991,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 0,
+          "expired": 411,
+          "applied_acks": 0
+        },
+        {
+          "backend": "uavnetsim",
+          "cars": 3,
+          "seed": 354,
+          "simulated_s": 12.0,
+          "compute_wall_s": 59.618173748021945,
+          "total_wall_s": 63.18617770122364,
+          "real_time_factor": 0.20128090556276299,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 525,
+          "expired": 3,
+          "applied_acks": 35
+        }
+      ]
+    },
+    {
+      "artifacts": "artifacts/ccsp-stage3-scale-pass",
+      "request_sha256": "a1cfa9349c9d5058fc1cb9d53953bf8e4e2aa8daa6ea04e29be4b07651c7c95f",
+      "audit": {
+        "passed": true,
+        "cases": [
+          {
+            "case": "6cars-seed353-application",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 821,
+            "peak_vehicles": 6,
+            "errors": []
+          },
+          {
+            "case": "6cars-seed353-uavnetsim",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 809,
+            "peak_vehicles": 6,
+            "errors": []
+          },
+          {
+            "case": "6cars-seed353-outage",
+            "passed": true,
+            "frames": 240,
+            "deliveries_verified": 0,
+            "peak_vehicles": 6,
+            "errors": []
+          }
+        ],
+        "paired_spawn_checks": [
+          {
+            "cars": 6,
+            "seed": 353,
+            "identical_spawn_records_excluding_actor_ids": false
+          }
+        ],
+        "paired_comparison_ready": false,
+        "passed_scope": "case integrity only; paired_comparison_ready additionally requires matched spawn records",
+        "scope": "matching demand is checked; trajectories and commands may diverge under closed-loop control"
+      },
+      "cases": [
+        {
+          "backend": "application",
+          "cars": 6,
+          "seed": 353,
+          "simulated_s": 12.0,
+          "compute_wall_s": 6.721573212184012,
+          "total_wall_s": 11.798170622205362,
+          "real_time_factor": 1.7852963318539665,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 821,
+          "expired": 0,
+          "applied_acks": 60
+        },
+        {
+          "backend": "outage",
+          "cars": 6,
+          "seed": 353,
+          "simulated_s": 12.0,
+          "compute_wall_s": 45.28587529202923,
+          "total_wall_s": 48.185546674067155,
+          "real_time_factor": 0.2649832850224741,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 0,
+          "expired": 621,
+          "applied_acks": 0
+        },
+        {
+          "backend": "uavnetsim",
+          "cars": 6,
+          "seed": 353,
+          "simulated_s": 12.0,
+          "compute_wall_s": 84.2005989770405,
+          "total_wall_s": 87.00694877607748,
+          "real_time_factor": 0.14251680089914937,
+          "status": "passed",
+          "cleanup": {
+            "world_settings_restored": true,
+            "remaining_cars": 0
+          },
+          "delivered": 809,
+          "expired": 5,
+          "applied_acks": 57
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "owned_engine_stopped": true,
+    "ports_2000_41451_8765_closed": true,
+    "patch_check": "Already installed",
+    "git_diff_check": "passed"
+  },
+  "excluded_attempt": "artifacts/ccsp-stage3-small: CARLA RPC unavailable during first engine startup, no valid measurement",
+  "limitations": [
+    "6-car cases differ in the fifth and sixth spawn routes and are not a matched-demand comparison",
+    "No image observations or flight workflow in this benchmark",
+    "12-second samples do not establish traffic-control benefits or long-term stability",
+    "RF material and antenna assumptions remain uncalibrated; 50-car performance untested",
+    "RF runs are slower than real time"
+  ],
+  "provenance_note": "request.json records source hashes at run start; later changes only clarify summary timing text and add explicit paired_comparison_ready audit status"
+}

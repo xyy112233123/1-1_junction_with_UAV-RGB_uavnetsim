@@ -1,0 +1,420 @@
+{
+  "date": "2026-10-12",
+  "baseline": "fe886ba",
+  "tests": {
+    "uavnetsim": 38,
+    "ccsp_bus": 7
+  },
+  "scene": {
+    "faces": 2356925,
+    "meshes": 116,
+    "size_m": 800,
+    "samples_per_source": 1000,
+    "max_depth": 2,
+    "material": "ITU concrete assumption",
+    "propagation_calibrated": false
+  },
+  "geometry_validation": {
+    "method": "vertical triangle intersection at junction center and first lane of each approach",
+    "scope": "source-coordinate consistency, not independent geodetic or RF calibration",
+    "samples": [
+      {
+        "carla_xyz": [
+          83.17909240722656,
+          48.321224212646484,
+          43.902679443359375
+        ],
+        "photogrammetry_z": [],
+        "rebuilt_road_z": [
+          43.918
+        ],
+        "road_height_error_m": 0.015320556640624261
+      },
+      {
+        "carla_xyz": [
+          90.92167663574219,
+          6.511180400848389,
+          44.05056381225586
+        ],
+        "photogrammetry_z": [],
+        "rebuilt_road_z": [
+          44.0856
+        ],
+        "road_height_error_m": 0.03503618774414008
+      },
+      {
+        "carla_xyz": [
+          94.9666519165039,
+          91.4438247680664,
+          43.728450775146484
+        ],
+        "photogrammetry_z": [],
+        "rebuilt_road_z": [
+          43.7499
+        ],
+        "road_height_error_m": 0.021449224853512305
+      },
+      {
+        "carla_xyz": [
+          36.344871520996094,
+          50.956520080566406,
+          44.61873245239258
+        ],
+        "photogrammetry_z": [],
+        "rebuilt_road_z": [
+          44.6564
+        ],
+        "road_height_error_m": 0.03766754760741975
+      },
+      {
+        "carla_xyz": [
+          129.04617309570312,
+          59.47995376586914,
+          43.40705490112305
+        ],
+        "photogrammetry_z": [],
+        "rebuilt_road_z": [
+          43.4425
+        ],
+        "road_height_error_m": 0.03544509887695568
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "experiment": "ccsp-stage2-main",
+      "completed": true,
+      "application_deliveries": 962,
+      "radio_gating_and_ttl_verified": true,
+      "camera_frames": 280,
+      "network": {
+        "transport": "UavNetSim online Greedy/CSMA_CA/PHY; TCP carries accepted envelopes",
+        "run_id": "6d7a66a10a60467485e508f9e031ff18",
+        "port": 35355,
+        "delay_s": 0,
+        "loss_probability": 0,
+        "seed": 353,
+        "sent": 554,
+        "delivered": 962,
+        "dropped": 0,
+        "expired": 4,
+        "rejected": 0,
+        "disconnects": 6,
+        "max_vehicle_nodes": 3,
+        "by_type": {
+          "drone.task": 3,
+          "signal.state": 109,
+          "junction.map": 3,
+          "drone.observation": 22,
+          "command.ack": 63,
+          "vehicle.state": 294,
+          "vehicle.advice": 57,
+          "signal.request": 3
+        },
+        "received_by_node": {
+          "drone_1": 115,
+          "rsu_353": 488,
+          "vehicle_33": 125,
+          "vehicle_34": 119,
+          "vehicle_35": 112,
+          "signal_353": 3
+        },
+        "network_backend": "uavnetsim",
+        "radio_scene": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/ccsp-scene/scene.xml",
+        "radio_origin": [
+          -316.82090759277344,
+          448.3212242126465,
+          0.0
+        ],
+        "radio_static_antennas_carla": {
+          "rsu_353": [
+            118.17909240722656,
+            83.32122421264648,
+            49.902679443359375
+          ],
+          "signal_353": [
+            108.17909240722656,
+            23.321224212646484,
+            49.902679443359375
+          ]
+        },
+        "fixed_delta_seconds": 0.05,
+        "propagation_calibrated": false,
+        "vehicle_antenna_height_m": 1.5,
+        "mode": "cooperative",
+        "application_acks": {
+          "drone.task:applied": 3,
+          "vehicle.advice:applied": 56,
+          "signal.request:applied": 3
+        },
+        "vehicle_speed_applied": 57,
+        "signal_timing_applied": 3,
+        "drone_tasks_applied": 3,
+        "vehicle_speed_fallbacks": 0,
+        "errors": [],
+        "rsu_observations_received": 22,
+        "rsu_vehicle_messages_received": 292,
+        "vehicle_signal_receives": 292,
+        "drone_signal_receives": 109,
+        "max_live_vehicles": 3,
+        "control_policy": "red-only next-green duration 12..18 s; TM speed advice",
+        "queue_fusion": "maximum of fresh connected queue and image lower-bound queue, never sum",
+        "truth_used_for_control": false,
+        "current_vehicle_nodes": 3,
+        "last_sim_time_s": 455.709561227588,
+        "network_metrics": {
+          "generated": 966,
+          "delivered": 963,
+          "pdr_percent": 99.68944099378882,
+          "e2e_delay_ms": 14.481882178633391,
+          "routing_load": 0.2616822429906542,
+          "throughput_kbps": 944.6312808840353,
+          "average_hops": 1.071651090342679,
+          "average_mac_delay_ms": 4.501519819997995,
+          "phy_success": 3093,
+          "phy_failure": 188,
+          "phy_success_percent": 94.27003962206645,
+          "collisions": 98
+        },
+        "network_active_nodes": {
+          "rsu_353": 0,
+          "signal_353": 1,
+          "drone_1": 2,
+          "vehicle_33": 3,
+          "vehicle_34": 4,
+          "vehicle_35": 5
+        },
+        "delivery_latency_s": {
+          "mean": 0.10254677754677644,
+          "p95": 0.1,
+          "max": 0.8,
+          "sample_count": 962,
+          "scope": "last up to 4096 broker deliveries"
+        },
+        "pending_deliveries_at_shutdown": 0,
+        "stopped": true,
+        "cleanup_errors": []
+      }
+    },
+    {
+      "experiment": "ccsp-stage2-outage",
+      "completed": true,
+      "application_deliveries": 0,
+      "radio_gating_and_ttl_verified": true,
+      "camera_frames": 121,
+      "network": {
+        "transport": "UavNetSim online Greedy/CSMA_CA/PHY; TCP carries accepted envelopes",
+        "run_id": "95768745307d431aaa44047d759edb93",
+        "port": 35355,
+        "delay_s": 0,
+        "loss_probability": 0,
+        "seed": 353,
+        "sent": 273,
+        "delivered": 0,
+        "dropped": 0,
+        "expired": 482,
+        "rejected": 0,
+        "disconnects": 6,
+        "max_vehicle_nodes": 3,
+        "by_type": {
+          "drone.task": 2,
+          "signal.state": 73,
+          "junction.map": 2,
+          "drone.observation": 15,
+          "vehicle.state": 181
+        },
+        "received_by_node": {},
+        "network_backend": "uavnetsim",
+        "radio_scene": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/ccsp-scene/scene.xml",
+        "radio_origin": [
+          -316.82090759277344,
+          448.3212242126465,
+          0.0
+        ],
+        "radio_static_antennas_carla": {
+          "rsu_353": [
+            118.17909240722656,
+            83.32122421264648,
+            49.902679443359375
+          ],
+          "signal_353": [
+            108.17909240722656,
+            23.321224212646484,
+            49.902679443359375
+          ]
+        },
+        "fixed_delta_seconds": 0.05,
+        "propagation_calibrated": false,
+        "vehicle_antenna_height_m": 1.5,
+        "mode": "cooperative",
+        "application_acks": {},
+        "vehicle_speed_applied": 0,
+        "signal_timing_applied": 0,
+        "drone_tasks_applied": 0,
+        "vehicle_speed_fallbacks": 0,
+        "errors": [],
+        "rsu_observations_received": 0,
+        "rsu_vehicle_messages_received": 0,
+        "vehicle_signal_receives": 0,
+        "drone_signal_receives": 0,
+        "max_live_vehicles": 3,
+        "control_policy": "red-only next-green duration 12..18 s; TM speed advice",
+        "queue_fusion": "maximum of fresh connected queue and image lower-bound queue, never sum",
+        "truth_used_for_control": false,
+        "current_vehicle_nodes": 3,
+        "last_sim_time_s": 1205.7848065816797,
+        "network_metrics": {
+          "generated": 532,
+          "delivered": 0,
+          "pdr_percent": 0.0,
+          "e2e_delay_ms": 0.0,
+          "routing_load": 0.0,
+          "throughput_kbps": 0.0,
+          "average_hops": 0.0,
+          "average_mac_delay_ms": 0.0,
+          "phy_success": 0,
+          "phy_failure": 753,
+          "phy_success_percent": 0.0,
+          "collisions": 76
+        },
+        "network_active_nodes": {
+          "rsu_353": 0,
+          "signal_353": 1,
+          "drone_1": 2,
+          "vehicle_36": 3,
+          "vehicle_37": 4,
+          "vehicle_38": 5
+        },
+        "network_pending_at_shutdown": 50,
+        "pending_deliveries_at_shutdown": 0,
+        "stopped": true,
+        "cleanup_errors": []
+      }
+    },
+    {
+      "experiment": "ccsp-stage2-membership",
+      "completed": true,
+      "application_deliveries": 339,
+      "radio_gating_and_ttl_verified": true,
+      "camera_frames": null,
+      "network": {
+        "transport": "UavNetSim online Greedy/CSMA_CA/PHY; TCP carries accepted envelopes",
+        "run_id": "5ba6cc46636548eaa326f4458d63ccac",
+        "port": 42921,
+        "delay_s": 0,
+        "loss_probability": 0,
+        "seed": 353,
+        "sent": 200,
+        "delivered": 339,
+        "dropped": 0,
+        "expired": 3,
+        "rejected": 0,
+        "disconnects": 7,
+        "max_vehicle_nodes": 3,
+        "by_type": {
+          "drone.task": 1,
+          "signal.state": 40,
+          "junction.map": 1,
+          "command.ack": 29,
+          "signal.request": 11,
+          "vehicle.state": 101,
+          "vehicle.advice": 17
+        },
+        "received_by_node": {
+          "drone_1": 42,
+          "rsu_353": 171,
+          "signal_353": 11,
+          "vehicle_39": 16,
+          "vehicle_40": 40,
+          "vehicle_41": 32,
+          "vehicle_42": 27
+        },
+        "network_backend": "uavnetsim",
+        "radio_scene": "/ssd/xyy/for_uavnetsim/UavNetSim/artifacts/ccsp-scene/scene.xml",
+        "radio_origin": [
+          -316.82090759277344,
+          448.3212242126465,
+          0.0
+        ],
+        "radio_static_antennas_carla": {
+          "rsu_353": [
+            118.17909240722656,
+            83.32122421264648,
+            49.902679443359375
+          ],
+          "signal_353": [
+            108.17909240722656,
+            23.321224212646484,
+            49.902679443359375
+          ]
+        },
+        "fixed_delta_seconds": 0.05,
+        "propagation_calibrated": false,
+        "vehicle_antenna_height_m": 1.5,
+        "mode": "cooperative",
+        "application_acks": {
+          "drone.task:applied": 1,
+          "signal.request:applied": 11,
+          "vehicle.advice:applied": 17
+        },
+        "vehicle_speed_applied": 17,
+        "signal_timing_applied": 11,
+        "drone_tasks_applied": 1,
+        "vehicle_speed_fallbacks": 0,
+        "errors": [],
+        "rsu_observations_received": 0,
+        "rsu_vehicle_messages_received": 101,
+        "vehicle_signal_receives": 98,
+        "drone_signal_receives": 40,
+        "max_live_vehicles": 3,
+        "control_policy": "red-only next-green duration 12..18 s; TM speed advice",
+        "queue_fusion": "maximum of fresh connected queue and image lower-bound queue, never sum",
+        "truth_used_for_control": false,
+        "current_vehicle_nodes": 3,
+        "last_sim_time_s": 1575.8922794410028,
+        "network_metrics": {
+          "generated": 342,
+          "delivered": 339,
+          "pdr_percent": 99.12280701754386,
+          "e2e_delay_ms": 15.994997197799385,
+          "routing_load": 0.2743362831858407,
+          "throughput_kbps": 931.6339330742487,
+          "average_hops": 1.1091445427728615,
+          "average_mac_delay_ms": 4.089013780276711,
+          "phy_success": 1064,
+          "phy_failure": 124,
+          "phy_success_percent": 89.56228956228956,
+          "collisions": 40
+        },
+        "network_active_nodes": {
+          "rsu_353": 0,
+          "signal_353": 1,
+          "drone_1": 2,
+          "vehicle_40": 4,
+          "vehicle_41": 5,
+          "vehicle_42": 6
+        },
+        "delivery_latency_s": {
+          "mean": 0.10530973451327491,
+          "p95": 0.1,
+          "max": 0.5,
+          "sample_count": 339,
+          "scope": "last up to 4096 broker deliveries"
+        },
+        "network_pending_at_shutdown": 0,
+        "pending_deliveries_at_shutdown": 0,
+        "stopped": true,
+        "cleanup_errors": [],
+        "acceptance": {
+          "retired_node": "vehicle_39",
+          "spawned": 4,
+          "simulated_seconds": 8.00000011920929,
+          "wall_seconds": 32.17557243001647,
+          "remaining_owned_vehicles": 0,
+          "synchronous_mode_restored": true,
+          "fixed_delta_restored": true
+        }
+      }
+    }
+  ]
+}

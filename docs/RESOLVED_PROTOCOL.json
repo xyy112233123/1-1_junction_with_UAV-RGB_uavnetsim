@@ -1,0 +1,21 @@
+{
+  "scope": "R80 frozen real RGB + UAVNetSim evaluation; no training during release",
+  "scenarios": [
+    "70 straight",
+    "70 left/straight/right10:80:10"
+  ],
+  "evaluation_physical_dt_s": 0.01,
+  "training_physical_dt_s": 1,
+  "policy_hz": 1,
+  "rgb_hz": 1,
+  "wireless": "UavNetSim.ExternalSession A2A dynamic; no fixed30ms substitution",
+  "sumo_sha256": "7b39fe78f8d117ccceeae4a527ddec3d00d306fc9fb155eb0d982a085e6da744",
+  "weights": "three R80 checkpoints including Adam; primary stochastic TL/CAV",
+  "training_rounds": 80,
+  "episodes_per_round": 18,
+  "obs_ttl_s": 1.7,
+  "grant_ttl_s": 2,
+  "development_only": true,
+  "multiple_comparison_correction": false,
+  "legacy_config_note": "Design-stage flags and early budget retained as original evidence, not runtime authority"
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "scope": "Entire MSDevice_SSM.cpp after removing comments, whitespace, and only the single replaced assertion",
+  "original_sha256": "a1ffa280b7c38ed37885cf8f83533a87beb1471b50f1dbca94c105f489399b6a",
+  "fixed_sha256": "03a4b9325e08f1f9e055bb826da49625fe64e459a022afd501d7ee1ace5c061d"
+}

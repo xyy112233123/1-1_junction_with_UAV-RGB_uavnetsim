@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "real_radio_delivery_records": 10,
+  "outage_no_fake_delivery": true,
+  "yellow_exact_three_seconds": true,
+  "micro_acceleration": true,
+  "sealed_seeds_excluded": true
+}

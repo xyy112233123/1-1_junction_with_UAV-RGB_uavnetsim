@@ -1,0 +1,151 @@
+/home/xyy/miniconda3/envs/simworld/lib/python3.10/runpy.py:126: RuntimeWarning: 'tshub.tshub_env3d.scene.scene_export' found in sys.modules after import of package 'tshub.tshub_env3d.scene', but prior to execution of 'tshub.tshub_env3d.scene.scene_export'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+2026-12-10 19:23:14.133 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+2026-12-10 19:23:14.134 +08:00 | DEBUG    | tshub.tshub_env3d.scene.road_network.sumo_net:_compute_road_polygons:86 - SIM: Skipping dead_end-type node with <= 2 vertices
+scene geometry -> /ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_30ms_20261210_01/implementation/assets_straight/rgb/scene.json
+pa_write() failed while trying to wake up the mainloop: Operation not permitted
+pa_write() failed while trying to wake up the mainloop: Operation not permitted
+11:23:14 | INFO: Draco mesh compression is available, use library at /ssd/xyy/for_sumo/experiments/tshub_uav_1x1/tools/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+11:23:14 | INFO: Starting glTF 2.0 export
+11:23:14 | INFO: Extracting primitive: road_0
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_1
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_2
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_3
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_4
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_5
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_6
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_7
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_8
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_9
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_10
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_11
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_12
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_13
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_14
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_15
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: road_16
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: apron_0
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Finished glTF 2.0 export in 0.009943246841430664 s
+
+11:23:14 | INFO: Draco mesh compression is available, use library at /ssd/xyy/for_sumo/experiments/tshub_uav_1x1/tools/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+11:23:14 | INFO: Starting glTF 2.0 export
+11:23:14 | INFO: Extracting primitive: ground
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Finished glTF 2.0 export in 0.0014188289642333984 s
+
+11:23:14 | INFO: Draco mesh compression is available, use library at /ssd/xyy/for_sumo/experiments/tshub_uav_1x1/tools/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+11:23:14 | INFO: Starting glTF 2.0 export
+11:23:14 | INFO: Extracting primitive: edge_0
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_1
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_2
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_3
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_4
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_5
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_6
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_7
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_8
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_9
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_10
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_11
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_12
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_13
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_14
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_15
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_16
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_17
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_18
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_19
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_20
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_21
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_22
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: edge_23
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Finished glTF 2.0 export in 0.00849294662475586 s
+
+11:23:14 | INFO: Draco mesh compression is available, use library at /ssd/xyy/for_sumo/experiments/tshub_uav_1x1/tools/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+11:23:14 | INFO: Starting glTF 2.0 export
+11:23:14 | INFO: Extracting primitive: lane_0
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_1
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_2
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_3
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_4
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_5
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_6
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: lane_7
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_0_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_1_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_2_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_3_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_4_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_5_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_6_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Extracting primitive: turn_7_straight
+11:23:14 | INFO: Primitives created: 1
+11:23:14 | INFO: Finished glTF 2.0 export in 0.011255741119384766 s
+
+BUILD_DONE: /ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_30ms_20261210_01/implementation/assets_straight/rgb (style=city_builder, roads=17, apron=1, lanes=16, turns=8, edges=24, buildings=0, vegetation=0, props=0, assets=/ssd/xyy/for_sumo/outputs/cav_ppo/cotv_r80_real_rgb_30ms_20261210_01/implementation/TransSimHub/tshub/tshub_env3d/_assets_3d/environment)
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit

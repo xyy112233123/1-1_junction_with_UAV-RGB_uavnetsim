@@ -1,0 +1,203 @@
+--- a/scripts/j353_cooperative.py
++++ b/scripts/j353_cooperative.py
+@@ -5,7 +5,7 @@
+ import threading
+ import time
+ 
+-from j353_network import Bus, Node, CommandGuard
++from j353_network import Bus, Node, CommandGuard, DirectStateGuard
+ 
+ 
+ class CooperativeSession:
+@@ -83,6 +83,7 @@
+         nodes, vehicles, guards, baselines, commanded_until = {}, {}, {}, {}, {}
+         saved_green, lights, tm = {}, {}, None
+         direct_outstanding, drone_vehicle_states = {}, {}
++        direct_guard = DirectStateGuard()
+         direct_ack_latency_total = 0.0
+         stats = {'mode':'passive' if self.passive else 'cooperative',
+                  'application_acks':{},'vehicle_speed_applied':0,'signal_timing_applied':0,
+@@ -92,6 +93,7 @@
+                  'direct_state_sent':0,'direct_state_received':0,
+                  'direct_ack_sent':0,'direct_ack_received':0,
+                  'direct_state_missing_ack':0,'direct_ack_ignored':0,
++                 'direct_state_rejected':0,'direct_departed_pending':0,'direct_pending_peak':0,
+                  'direct_ack_latency_mean_s':None,'direct_ack_latency_max_s':None,
+                  'max_live_vehicles':0,'control_policy':'red-only next-green duration 12..18 s; TM speed advice',
+                  'queue_fusion':'maximum of fresh connected queue and image lower-bound queue, never sum',
+@@ -145,6 +147,14 @@
+                         commanded_until.pop(name,None)
+                         received_vehicles.pop(name,None)
+                         drone_vehicle_states.pop(name,None)
++                        direct_guard.latest.pop(name,None)
++                        for message_id,(source,_) in list(direct_outstanding.items()):
++                            if source == name:
++                                direct_outstanding.pop(message_id)
++                                stats['direct_departed_pending'] += 1
++                                self.bus.record('app_vehicle_state_departed', message_id=message_id,
++                                                source=name, sim_time_s=now)
++                        self.bus.record('app_vehicle_left', source=name, sim_time_s=now)
+                 for actor_id,actor in live.items():
+                     name = 'vehicle_'+str(actor_id)
+                     if name not in nodes:
+@@ -173,9 +183,16 @@
+                                     key = payload['command_type']+':'+payload['status']
+                                     stats['application_acks'][key] = stats['application_acks'].get(key,0)+1
+                             elif kind == 'vehicle.state' and name == 'drone_1' and msg['source'].startswith('vehicle_'):
++                                reason = direct_guard.state_reason(msg, vehicles, now)
++                                if reason:
++                                    stats['direct_state_rejected'] += 1
++                                    self.bus.record('app_vehicle_state_rejected', source=msg['source'],
++                                                    message_id=msg['message_id'], reason=reason, sim_time_s=now)
++                                    continue
+                                 drone_vehicle_states[msg['source']] = {
+                                     'payload':payload,'message_id':msg['message_id'],
+-                                    'receive_sim_time_s':now}
++                                    'receive_sim_time_s':now, 'sample_sim_time_s':msg['sample_sim_time_s'],
++                                    'ttl_s':msg['ttl_s']}
+                                 stats['direct_state_received'] += 1
+                                 self.bus.record('app_vehicle_state_received', message_id=msg['message_id'],
+                                                 source=msg['source'], destination=name,
+@@ -186,10 +203,14 @@
+                                            'drone_receive_sim_time_s':now},now,ttl=1)
+                                 stats['direct_ack_sent'] += 1
+                             elif kind == 'vehicle.state.ack' and name in vehicles and msg['source'] == 'drone_1':
+-                                original = direct_outstanding.pop(payload.get('ack_for'),None)
+-                                if original is None or original[0] != name or payload.get('status') != 'received':
++                                reason = direct_guard.ack_reason(msg, name, direct_outstanding, now)
++                                if reason:
+                                     stats['direct_ack_ignored'] += 1
++                                    self.bus.record('app_vehicle_ack_rejected', source=msg['source'], destination=name,
++                                                    message_id=msg['message_id'], ack_for=payload.get('ack_for'),
++                                                    reason=reason, sim_time_s=now)
+                                     continue
++                                original = direct_outstanding.pop(payload['ack_for'])
+                                 latency = now-original[1]
+                                 direct_ack_latency_total += latency
+                                 stats['direct_ack_received'] += 1
+@@ -243,6 +264,11 @@
+                                     return 'applied','image summary transmission period updated'
+                                 result = guards[name].execute(msg,now,apply_task)
+                                 node.send('command.ack','rsu_353',result,now)
++                for source,state in list(drone_vehicle_states.items()):
++                    if now-state['sample_sim_time_s'] > state['ttl_s']:
++                        drone_vehicle_states.pop(source)
++                        self.bus.record('app_vehicle_state_stale', source=source,
++                                        message_id=state['message_id'], sim_time_s=now)
+                 for message_id,(source,send_time) in list(direct_outstanding.items()):
+                     if now-send_time > 3:
+                         direct_outstanding.pop(message_id)
+@@ -281,6 +307,7 @@
+                         message_id = nodes[name].send('vehicle.state','drone_1',state,now,ttl=1)
+                         direct_outstanding[message_id] = (name,now)
+                         stats['direct_state_sent'] += 1
++                        stats['direct_pending_peak'] = max(stats['direct_pending_peak'],len(direct_outstanding))
+                         if name in commanded_until and now > commanded_until[name]:
+                             tm.vehicle_percentage_speed_difference(actor,baselines[name])
+                             del commanded_until[name]
+@@ -340,6 +367,13 @@
+                 if self.network_options and self.bus.latest:
+                     snapshot['network_metrics'] = self.bus.latest['metrics']
+                     snapshot['network_active_nodes'] = self.bus.latest['active_nodes']
++                if self.network_options and self.network_options.get('diagnostics'):
++                    self.bus.record('app_direct_snapshot', sim_time_s=now,
++                                    active_vehicles=sorted(vehicles), pending_acks=len(direct_outstanding),
++                                    network_pending=len(self.bus.inflight),
++                                    queue_sizes={str(n['id']):n['queue_size'] for n in (self.bus.latest or {}).get('nodes',[])},
++                                    latest={n:{k:v for k,v in state.items() if k != 'payload'}
++                                            for n,state in drone_vehicle_states.items()})
+                 samples = snapshot.pop('latency_samples_s')
+                 if samples:
+                     samples.sort()
+--- a/scripts/j353_network.py
++++ b/scripts/j353_network.py
+@@ -240,6 +240,7 @@
+ class Node:
+     def __init__(self, bus, name):
+         self.name, self.run_id, self.seq = name,bus.run_id,0
++        self.bus = bus
+         sock = socket.create_connection(('127.0.0.1',bus.port),timeout=2)
+         self.peer = Peer(sock)
+         self.peer.queue({'op':'register','node':name,'token':bus.provision(name)})
+@@ -247,11 +248,13 @@
+ 
+     def send(self, kind, destination, payload, now, ttl=2, sample=None):
+         self.seq += 1
+-        self.peer.queue({'schema':'ccsp.j353.v2','run_id':self.run_id,'junction_id':353,
++        message = {'schema':'ccsp.j353.v2','run_id':self.run_id,'junction_id':353,
+                          'source':self.name,'destination':destination,'type':kind,'seq':self.seq,
+                          'sample_sim_time_s':now if sample is None else sample,
+                          'send_sim_time_s':now,'ttl_s':ttl,'coordinate_frame':'carla_world',
+-                         'payload':payload})
++                         'payload':payload}
++        self.peer.queue(message)
++        self.bus.record('app_message_queued', message={**message,'message_id':f'{self.name}:{self.seq}'})
+         return f'{self.name}:{self.seq}'
+ 
+     def receive(self, now):
+@@ -259,10 +262,21 @@
+         for msg in self.peer.pump():
+             if msg.get('op') == 'registered':
+                 continue
+-            if msg.get('run_id') != self.run_id or now-msg['sample_sim_time_s'] > msg['ttl_s']:
+-                continue
++            reason = None
+             source = msg['source']
+-            if msg['seq'] <= self.last_received.get(source,0):
++            if msg.get('run_id') != self.run_id:
++                reason = 'wrong_session'
++            elif msg.get('destination') not in (self.name, '*'):
++                reason = 'wrong_destination'
++            elif now-msg['sample_sim_time_s'] > msg['ttl_s']:
++                reason = 'expired'
++            elif msg['sample_sim_time_s'] > now+.01:
++                reason = 'future_sample'
++            elif msg['seq'] <= self.last_received.get(source,0):
++                reason = 'duplicate_or_out_of_order'
++            if reason:
++                self.bus.record('node_receive_rejected', node=self.name, source=source,
++                                message_id=msg.get('message_id'), reason=reason, sim_time_s=now)
+                 continue
+             self.last_received[source] = msg['seq']
+             result.append(msg)
+@@ -291,3 +305,40 @@
+         while len(self.results) > 512:
+             self.results.popitem(last=False)
+         return result
++
++
++class DirectStateGuard:
++    """Per-vehicle sample order, identity and ACK checks; no mutation on rejection."""
++    def __init__(self):
++        self.latest = {}
++
++    def state_reason(self, msg, active, now):
++        source = msg['source']
++        if source not in active or msg.get('destination') != 'drone_1':
++            return 'inactive_or_wrong_destination'
++        if source != 'vehicle_'+str(msg['payload'].get('actor_id')):
++            return 'actor_identity_mismatch'
++        sample = msg['sample_sim_time_s']
++        if now-sample > msg['ttl_s'] or sample > now+.01:
++            return 'expired_or_future'
++        previous = self.latest.get(source)
++        if previous and (sample <= previous[0] or msg['seq'] <= previous[1]):
++            return 'duplicate_or_stale_sample'
++        self.latest[source] = (sample, msg['seq'])
++        return None
++
++    @staticmethod
++    def ack_reason(msg, destination, outstanding, now):
++        payload = msg['payload']
++        original = outstanding.get(payload.get('ack_for'))
++        if original is None:
++            return 'unknown_or_duplicate_ack'
++        if msg['source'] != 'drone_1' or msg['destination'] != destination or original[0] != destination:
++            return 'wrong_vehicle_ack'
++        if payload.get('status') != 'received':
++            return 'invalid_ack_status'
++        received = payload.get('drone_receive_sim_time_s')
++        if (not isinstance(received,(int,float)) or not math.isfinite(received)
++                or not original[1] <= received <= now+.01):
++            return 'invalid_ack_time'
++        return None

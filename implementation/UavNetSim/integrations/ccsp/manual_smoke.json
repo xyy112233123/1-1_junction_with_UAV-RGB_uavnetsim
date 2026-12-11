@@ -1,0 +1,131 @@
+{
+  "scope": "Manual feature smoke, GUI in isolated Xvfb X11 display with XTest key events delivered to CarlaUE4 client window; not a GUI smoothness or 300-second acceptance claim",
+  "passed": true,
+  "capture": "artifacts/manual-speed-gui-20261018-seed565",
+  "seed": 565,
+  "cars": 50,
+  "seconds": 90,
+  "frames": 900,
+  "tests_passed": 61,
+  "gates": {
+    "capture_complete": true,
+    "900_frames_and_video": true,
+    "target_50_reached": true,
+    "six_keyboard_directions": true,
+    "zero_velocity_on_release": true,
+    "command_speed_capped": true,
+    "physical_xyz_movement": true,
+    "no_uncommanded_yaw": true,
+    "unavailable_input_sends_zero": true,
+    "valid_pose_envelope": true,
+    "no_identity_switch_or_fragmentation": true,
+    "source_hashes_match": true,
+    "cleaned_up": true
+  },
+  "input_unavailable_frames": 2,
+  "all_inputs_fresh": false,
+  "key_direction_frame_counts": {
+    "x-1": 49,
+    "x1": 49,
+    "y-1": 45,
+    "y1": 48,
+    "z-1": 15,
+    "z1": 17
+  },
+  "xyz_span_m": [
+    3.0691757202148438,
+    3.009838104248047,
+    1.2018890380859375
+  ],
+  "command_yaw_span_deg": 0.0,
+  "performance": {
+    "processed_frames": 900,
+    "active_wall_s": 61.20244056172669,
+    "actual_output_fps": 14.70529592839179,
+    "simulation_realtime_factor": 1.470529592839179,
+    "scheduling": "unpaced synchronous capture; 20 physics ticks and 10 camera images per simulation second; one outstanding inference overlaps the next capture; bounded ordered recording; all workers drained before summary; no frame drops",
+    "latency_scope": "wall monotonic clock; callback_to_publish excludes sensor rendering and browser/network; tick_to_publish includes both physics ticks and camera render wait; neither includes browser paint",
+    "speed_window_s": 0.6,
+    "speed_estimator": "kalman",
+    "position_std_m": 0.2,
+    "acceleration_std_m_s2": 4.0,
+    "inference_tracking_ms": {
+      "mean": 28.304928201768135,
+      "p50": 27.524043107405305,
+      "p95": 48.69377270806581,
+      "max": 137.90411408990622
+    },
+    "callback_to_publish_ms": {
+      "mean": 45.71902982942346,
+      "p50": 43.218015460297465,
+      "p95": 73.32331095822151,
+      "max": 165.45177483931184
+    },
+    "tick_to_publish_ms": {
+      "mean": 103.29322486701939,
+      "p50": 101.17644141428173,
+      "p95": 135.63702527899295,
+      "max": 222.0015269704163
+    },
+    "output_interval_ms": {
+      "mean": 67.97255102545023,
+      "p50": 65.25031290948391,
+      "p95": 96.4947672560811,
+      "max": 190.4376237653196
+    }
+  },
+  "accuracy": {
+    "frames": 900,
+    "frames_without_truth": [],
+    "vehicles_in_view": 66,
+    "visible_vehicle_frames": 37315,
+    "matched_vehicle_frames": 36977,
+    "valid_speed_samples": 36662,
+    "tracking_coverage": 0.9909419804368217,
+    "speed_coverage": 0.9825003349859306,
+    "unmatched_visual_track_samples": 17,
+    "visual_track_samples": 36994,
+    "track_to_actor_switches": 0,
+    "vehicle_track_fragmentations": 0,
+    "current": {
+      "samples": 36662,
+      "mae_m_s": 0.1460279086358416,
+      "rmse_m_s": 0.4127789029945315,
+      "p95_abs_m_s": 0.8622998886045482,
+      "bias_m_s": 0.022898392622546577
+    },
+    "window": {
+      "samples": 0,
+      "mae_m_s": null,
+      "rmse_m_s": null,
+      "p95_abs_m_s": null,
+      "bias_m_s": null
+    },
+    "moving_current": {
+      "samples": 8016,
+      "mae_m_s": 0.4992416260397718,
+      "rmse_m_s": 0.7807149246808841,
+      "p95_abs_m_s": 1.6327588718795991,
+      "bias_m_s": -0.05114504183881881
+    },
+    "stopped_current": {
+      "samples": 28519,
+      "mae_m_s": 0.042362627375577666,
+      "rmse_m_s": 0.1920706719432367,
+      "p95_abs_m_s": 0.10727123617658797,
+      "bias_m_s": 0.04216081232435105
+    }
+  },
+  "cleanup": {
+    "vehicles": 0,
+    "rgb_cameras": 0,
+    "synchronous_mode": false,
+    "fixed_delta_seconds": null,
+    "api_control": false
+  },
+  "limitations": [
+    "Range-exit/reentry, watchdog and mouse-yaw logic covered by unit tests; online key test remained inside valid range and did not move mouse.",
+    "Synchronous capture retained; no GUI rendering FPS acceptance.",
+    "Exact simulator camera poses and current planar road calibration only."
+  ]
+}

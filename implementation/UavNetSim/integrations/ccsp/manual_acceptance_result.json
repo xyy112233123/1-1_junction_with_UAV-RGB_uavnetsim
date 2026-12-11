@@ -1,0 +1,84 @@
+{
+  "status": "completed_but_failed",
+  "capture": "artifacts/manual-speed-online-20261018-seed566-v5",
+  "configuration": {
+    "seconds": 300,
+    "cars": 50,
+    "seed": 566,
+    "manual_speed_m_s": 3,
+    "vertical_speed_m_s": 1.5,
+    "horizontal_range_m": 50,
+    "height_change_m": 25,
+    "altitude_m": 100,
+    "estimator": "kalman",
+    "acceptance_sha256": "7672273d0217e6c6902f29bbc09bb5625899f26eabe8f075813674dfb8951fce",
+    "input_script_sha256": "f2fde3d22516e5e17dbbd590864f7cf49f7ab94ba7ebe39d00fb7a86db124416",
+    "scope": "Inherited online gates plus manual six directions, yaw, stop, telemetry, physical excursion beyond old 25m/10m boundaries and pose ablation; no thresholds relaxed after run.",
+    "max_tilt_deg": 20,
+    "manual_source_sha256": "6c132c31c9a7c3db62da75ac3e4bcc10a6bde6bd350aa8e6b276abfbcabdaba1",
+    "capture_source_sha256": "e9cb1a7cb051e959dbb25b66e1be501bfcf989b1f376d40b260b534f86d96e3d",
+    "run_suffix": "v5",
+    "tracking_source_sha256": "845779d4bb596cf1043ae98a52819876f9c66112f3e038176e8581effa9a6bf3",
+    "tracking_replay": {
+      "source": "artifacts/manual-speed-online-20261018-seed566-v4/vision",
+      "output": "artifacts/manual-speed-online-20261018-seed566-v4/replay-appearance-v5",
+      "cross_vehicle_switches": 0,
+      "fragments": 10
+    },
+    "evaluator_sha256": "061352a38377a95023786141bf3a3b6841767668b524f991271b042fdbabf64c"
+  },
+  "frames": 3000,
+  "cars_peak": 50,
+  "gates_passed": 47,
+  "gates_total": 49,
+  "failed_gates": [
+    "no_cross_vehicle_track_switch",
+    "no_vehicle_track_fragmentation"
+  ],
+  "flight": {
+    "horizontal_path_m": 350.647939610315,
+    "max_horizontal_offset_m": 30.31889080538791,
+    "x_span_m": 24.313865661621094,
+    "y_span_m": 24.626708984375,
+    "altitude_span_m": 28.34876251220703,
+    "yaw_span_deg": 7.83929999999998,
+    "all_valid_view_frames": true
+  },
+  "speed": {
+    "output_fps": 13.505557541238383,
+    "callback_to_publish_p95_ms": 90.78634239267558,
+    "current_mae_m_s": 0.16164867237466654,
+    "moving_mae_m_s": 0.5018555887039159,
+    "tracking_coverage": 0.9912892995235544,
+    "speed_coverage": 0.9803484280190579,
+    "cross_vehicle_id_switches": 2,
+    "vehicle_track_fragmentations": 14
+  },
+  "pose_comparison": {
+    "paired_samples": 9828,
+    "compensated_mae_m_s": 0.19925852379437886,
+    "fixed_pose_mae_m_s": 1.2557712548210351,
+    "replay_status_equal": true
+  },
+  "independent_cleanup": {
+    "vehicles": 0,
+    "rgb_cameras": 0,
+    "synchronous_mode": false,
+    "fixed_delta_seconds": null,
+    "api_control": false
+  },
+  "artifacts": {
+    "acceptance": "artifacts/manual-speed-online-20261018-seed566-v5/MANUAL_ACCEPTANCE.json",
+    "report": "artifacts/manual-speed-online-20261018-seed566-v5/vision/REPORT.html",
+    "pose_comparison": "artifacts/manual-speed-online-20261018-seed566-v5/pose_comparison/COMPARISON.html"
+  },
+  "scope": "One scripted native GUI 50-car 300-second online manual run, exact simulator camera poses. Yaw gate fixed; identity gates still fail. Range configured 50 m / ±25 m but actual maximum horizontal offset is 30.32 m. Offline replay improvements do not establish online identity acceptance.",
+  "previous_run": {
+    "capture": "artifacts/manual-speed-online-20261018-seed566-v2",
+    "gates_passed": 46,
+    "gates_total": 49,
+    "cross_vehicle_id_switches": 4,
+    "vehicle_track_fragmentations": 22,
+    "yaw_span_deg": 0.9798999999999864
+  }
+}

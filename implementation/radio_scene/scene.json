@@ -1,0 +1,1 @@
+{"schema_version": 1, "name": "CoTV two lane synthetic junction, no buildings", "anchor": {"latitude": 0, "longitude": 0}, "size_x": 620, "size_y": 620, "features": [], "terrain": null, "rendering": {"status": "not_requested", "message": "A2A only, XML anchor unused"}}

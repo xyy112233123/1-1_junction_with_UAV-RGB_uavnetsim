@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-11",
+  "tests": {
+    "uavnetsim": 36,
+    "ccsp_bus": 7
+  },
+  "experiments": [
+    {
+      "experiment": "ccsp-a2a-pass",
+      "sent": 5,
+      "received": 5,
+      "acks": 5,
+      "network_metrics": {
+        "generated": 10,
+        "delivered": 10,
+        "pdr_percent": 100.0,
+        "e2e_delay_ms": 2.2904,
+        "routing_load": 3.2,
+        "throughput_kbps": 1631.4774606345757,
+        "average_hops": 1.0,
+        "average_mac_delay_ms": 2.4164,
+        "phy_success": 52,
+        "phy_failure": 0,
+        "phy_success_percent": 100.0,
+        "collisions": 0
+      },
+      "message_correlation_passed": true
+    },
+    {
+      "experiment": "ccsp-online-pass",
+      "sent": 5,
+      "received": 5,
+      "acks": 5,
+      "network_metrics": {
+        "generated": 10,
+        "delivered": 10,
+        "pdr_percent": 100.0,
+        "e2e_delay_ms": 2.2904,
+        "routing_load": 3.2,
+        "throughput_kbps": 1631.4774606345757,
+        "average_hops": 1.0,
+        "average_mac_delay_ms": 2.4164,
+        "phy_success": 52,
+        "phy_failure": 0,
+        "phy_success_percent": 100.0,
+        "collisions": 0
+      },
+      "message_correlation_passed": true
+    },
+    {
+      "experiment": "ccsp-online-outage",
+      "sent": 5,
+      "received": 0,
+      "acks": 0,
+      "network_metrics": {
+        "generated": 5,
+        "delivered": 0,
+        "pdr_percent": 0.0,
+        "e2e_delay_ms": 0.0,
+        "routing_load": 0.0,
+        "throughput_kbps": 0.0,
+        "average_hops": 0.0,
+        "average_mac_delay_ms": 0.0,
+        "phy_success": 0,
+        "phy_failure": 32,
+        "phy_success_percent": 0.0,
+        "collisions": 0
+      },
+      "message_correlation_passed": true
+    },
+    {
+      "experiment": "ccsp-live-acceptance",
+      "sent": 5,
+      "received": 5,
+      "acks": 5,
+      "network_metrics": {
+        "generated": 10,
+        "delivered": 10,
+        "pdr_percent": 100.0,
+        "e2e_delay_ms": 2.2953541789000154,
+        "routing_load": 3.2,
+        "throughput_kbps": 1630.336105889642,
+        "average_hops": 1.0,
+        "average_mac_delay_ms": 2.4192,
+        "phy_success": 52,
+        "phy_failure": 0,
+        "phy_success_percent": 100.0,
+        "collisions": 0
+      },
+      "message_correlation_passed": true
+    }
+  ],
+  "live_cleanup": {
+    "world_settings_restored": true,
+    "test_vehicles_remaining": 0
+  },
+  "scope": "Live CARLA positions and simulation clock; default radio geometry, stationary UAV, no flight control or calibrated CCSP propagation"
+}

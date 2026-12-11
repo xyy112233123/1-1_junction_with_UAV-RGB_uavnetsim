@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "compared_values": 48,
+  "mismatches": 0,
+  "tolerance": "rtol=1e-9, atol=1e-7",
+  "independent_test": false
+}

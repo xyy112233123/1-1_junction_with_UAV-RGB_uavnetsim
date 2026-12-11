@@ -1,0 +1,646 @@
+{
+  "date": "2026-10-17",
+  "defaults": {
+    "speed_estimator": "regression",
+    "kalman_position_std_m": 0.2,
+    "kalman_acceleration_std_m_s2": 4
+  },
+  "validation_scope": "fixed boxes and IDs on 3 existing captures; no new simulator run",
+  "unit_tests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "regression_baseline_exact_match": true,
+  "live_pipeline_rgb_smoke": {
+    "frames": 60,
+    "status": "passed",
+    "report": "../../artifacts/hover-kalman-20261017/live-replay-smoke/SMOKE.json"
+  },
+  "cases": {
+    "long": {
+      "capture": "artifacts/hover-speed-20261015-094620",
+      "source": "artifacts/hover-turn-fix-20261015/long-release",
+      "config": {
+        "position_std_m": 0.2,
+        "acceleration_std_m_s2": 4.0
+      },
+      "paired_valid_samples": 15406,
+      "scope": "Fixed boxes/IDs, source timestamps, no truth in estimators. Historical validation, not new online FPS.",
+      "subset_definitions": {
+        "moving": "truth speed >=1 m/s",
+        "stopped": "truth speed <0.2 m/s",
+        "accelerating": "truth speed derivative >1 m/s^2",
+        "braking": "< -1 m/s^2",
+        "turning": "both truth speeds >=1 m/s and heading rate >10 deg/s; dt <=0.25 s"
+      },
+      "methods": {
+        "regression": {
+          "overall": {
+            "frames": 2629,
+            "frames_without_truth": [
+              435190
+            ],
+            "vehicles_in_view": 22,
+            "visible_vehicle_frames": 15610,
+            "matched_vehicle_frames": 15494,
+            "valid_speed_samples": 15406,
+            "tracking_coverage": 0.992568866111467,
+            "speed_coverage": 0.9869314541960282,
+            "unmatched_visual_track_samples": 2,
+            "visual_track_samples": 15496,
+            "track_to_actor_switches": 0,
+            "vehicle_track_fragmentations": 0,
+            "current": {
+              "samples": 15406,
+              "mae_m_s": 0.1167353239011841,
+              "rmse_m_s": 0.33851797864156546,
+              "p95_abs_m_s": 0.732112739218792,
+              "bias_m_s": 0.010655604805287334
+            },
+            "window": {
+              "samples": 15406,
+              "mae_m_s": 0.04161187429840366,
+              "rmse_m_s": 0.09361109318348422,
+              "p95_abs_m_s": 0.16683751294685023,
+              "bias_m_s": 0.023998920545128456
+            },
+            "moving_current": {
+              "samples": 3551,
+              "mae_m_s": 0.39526754577590095,
+              "rmse_m_s": 0.6098840170601237,
+              "p95_abs_m_s": 1.4557021888659527,
+              "bias_m_s": -0.05550849236793239
+            },
+            "stopped_current": {
+              "samples": 11821,
+              "mae_m_s": 0.031120496776323607,
+              "rmse_m_s": 0.18272325812336065,
+              "p95_abs_m_s": 0.04686223061138285,
+              "bias_m_s": 0.03098113965937979
+            }
+          },
+          "paired_current": {
+            "all": {
+              "samples": 15406,
+              "mae_m_s": 0.1167353239011841,
+              "rmse_m_s": 0.33851797864156546,
+              "p95_abs_m_s": 0.732112739218792,
+              "bias_m_s": 0.010655604805287338
+            },
+            "moving": {
+              "samples": 3551,
+              "mae_m_s": 0.39526754577590095,
+              "rmse_m_s": 0.6098840170601239,
+              "p95_abs_m_s": 1.4557021888659527,
+              "bias_m_s": -0.05550849236793239
+            },
+            "stopped": {
+              "samples": 11821,
+              "mae_m_s": 0.031120496776323607,
+              "rmse_m_s": 0.18272325812336065,
+              "p95_abs_m_s": 0.04686223061138285,
+              "bias_m_s": 0.03098113965937979
+            },
+            "accelerating": {
+              "samples": 778,
+              "mae_m_s": 0.8886230517023191,
+              "rmse_m_s": 1.0294125925468776,
+              "p95_abs_m_s": 1.7271496303742264,
+              "bias_m_s": -0.8262843074714507
+            },
+            "braking": {
+              "samples": 513,
+              "mae_m_s": 0.782660619744413,
+              "rmse_m_s": 1.0882039907901104,
+              "p95_abs_m_s": 2.582893471882828,
+              "bias_m_s": 0.6036088354021036
+            },
+            "turning": {
+              "samples": 243,
+              "mae_m_s": 0.16267295292816414,
+              "rmse_m_s": 0.34683046997589423,
+              "p95_abs_m_s": 0.4233423502608291,
+              "bias_m_s": 0.005622347202460504
+            }
+          },
+          "stopped_adjacent_speed_delta_rms_m_s": 0.062226720809534716,
+          "stopped_adjacent_pairs": 11801,
+          "estimator_update_ms": {
+            "mean": 0.35466485171121487,
+            "p95": 0.5226364359259605
+          }
+        },
+        "kalman": {
+          "overall": {
+            "frames": 2629,
+            "frames_without_truth": [
+              435190
+            ],
+            "vehicles_in_view": 22,
+            "visible_vehicle_frames": 15610,
+            "matched_vehicle_frames": 15494,
+            "valid_speed_samples": 15406,
+            "tracking_coverage": 0.992568866111467,
+            "speed_coverage": 0.9869314541960282,
+            "unmatched_visual_track_samples": 2,
+            "visual_track_samples": 15496,
+            "track_to_actor_switches": 0,
+            "vehicle_track_fragmentations": 0,
+            "current": {
+              "samples": 15406,
+              "mae_m_s": 0.11025514998459955,
+              "rmse_m_s": 0.3170360901361918,
+              "p95_abs_m_s": 0.6659541918966131,
+              "bias_m_s": 0.013675515722738327
+            },
+            "window": {
+              "samples": 0,
+              "mae_m_s": null,
+              "rmse_m_s": null,
+              "p95_abs_m_s": null,
+              "bias_m_s": null
+            },
+            "moving_current": {
+              "samples": 3551,
+              "mae_m_s": 0.36844992365508095,
+              "rmse_m_s": 0.5679284049032307,
+              "p95_abs_m_s": 1.3549928906923467,
+              "bias_m_s": -0.04143897075372472
+            },
+            "stopped_current": {
+              "samples": 11821,
+              "mae_m_s": 0.030812735036227393,
+              "rmse_m_s": 0.17371498323868959,
+              "p95_abs_m_s": 0.04691752715127553,
+              "bias_m_s": 0.030675090313718
+            }
+          },
+          "paired_current": {
+            "all": {
+              "samples": 15406,
+              "mae_m_s": 0.11025514998459955,
+              "rmse_m_s": 0.3170360901361918,
+              "p95_abs_m_s": 0.6659541918966131,
+              "bias_m_s": 0.013675515722738327
+            },
+            "moving": {
+              "samples": 3551,
+              "mae_m_s": 0.36844992365508095,
+              "rmse_m_s": 0.5679284049032307,
+              "p95_abs_m_s": 1.3549928906923467,
+              "bias_m_s": -0.04143897075372472
+            },
+            "stopped": {
+              "samples": 11821,
+              "mae_m_s": 0.030812735036227393,
+              "rmse_m_s": 0.17371498323868959,
+              "p95_abs_m_s": 0.04691752715127553,
+              "bias_m_s": 0.030675090313718
+            },
+            "accelerating": {
+              "samples": 778,
+              "mae_m_s": 0.827754105634634,
+              "rmse_m_s": 0.9603092272740164,
+              "p95_abs_m_s": 1.6447648209267762,
+              "bias_m_s": -0.7568571280344984
+            },
+            "braking": {
+              "samples": 513,
+              "mae_m_s": 0.7257316468965979,
+              "rmse_m_s": 1.0215104198075236,
+              "p95_abs_m_s": 2.4729010946961347,
+              "bias_m_s": 0.5689277814549825
+            },
+            "turning": {
+              "samples": 243,
+              "mae_m_s": 0.15203159998982452,
+              "rmse_m_s": 0.3110359806151448,
+              "p95_abs_m_s": 0.46466499978648756,
+              "bias_m_s": 0.02373377638424358
+            }
+          },
+          "stopped_adjacent_speed_delta_rms_m_s": 0.05902904251931163,
+          "stopped_adjacent_pairs": 11801,
+          "estimator_update_ms": {
+            "mean": 0.46446096412794996,
+            "p95": 0.7403905503451824
+          }
+        }
+      }
+    },
+    "seed549": {
+      "capture": "artifacts/hover-live50-verified-20261015",
+      "source": "artifacts/hover-turn-fix-20261015/seed549-final",
+      "config": {
+        "position_std_m": 0.2,
+        "acceleration_std_m_s2": 4.0
+      },
+      "paired_valid_samples": 22548,
+      "scope": "Fixed boxes/IDs, source timestamps, no truth in estimators. Historical validation, not new online FPS.",
+      "subset_definitions": {
+        "moving": "truth speed >=1 m/s",
+        "stopped": "truth speed <0.2 m/s",
+        "accelerating": "truth speed derivative >1 m/s^2",
+        "braking": "< -1 m/s^2",
+        "turning": "both truth speeds >=1 m/s and heading rate >10 deg/s; dt <=0.25 s"
+      },
+      "methods": {
+        "regression": {
+          "overall": {
+            "frames": 600,
+            "frames_without_truth": [],
+            "vehicles_in_view": 56,
+            "visible_vehicle_frames": 23089,
+            "matched_vehicle_frames": 22786,
+            "valid_speed_samples": 22552,
+            "tracking_coverage": 0.9868768677725324,
+            "speed_coverage": 0.9767421715968643,
+            "unmatched_visual_track_samples": 0,
+            "visual_track_samples": 22786,
+            "track_to_actor_switches": 0,
+            "vehicle_track_fragmentations": 0,
+            "current": {
+              "samples": 22552,
+              "mae_m_s": 0.18440980657679237,
+              "rmse_m_s": 0.4858407330672074,
+              "p95_abs_m_s": 1.061311674897694,
+              "bias_m_s": 0.03492084805476215
+            },
+            "window": {
+              "samples": 22552,
+              "mae_m_s": 0.059756080908223534,
+              "rmse_m_s": 0.1387268251653489,
+              "p95_abs_m_s": 0.23265724475497784,
+              "bias_m_s": 0.037231502441833784
+            },
+            "moving_current": {
+              "samples": 5098,
+              "mae_m_s": 0.5977884709703745,
+              "rmse_m_s": 0.8957915185651963,
+              "p95_abs_m_s": 1.7661382330545594,
+              "bias_m_s": -0.05020415748431741
+            },
+            "stopped_current": {
+              "samples": 17375,
+              "mae_m_s": 0.059061554303763725,
+              "rmse_m_s": 0.24670547541723617,
+              "p95_abs_m_s": 0.17189042104112143,
+              "bias_m_s": 0.058944024699698665
+            }
+          },
+          "paired_current": {
+            "all": {
+              "samples": 22548,
+              "mae_m_s": 0.18397687841154406,
+              "rmse_m_s": 0.4843612708514302,
+              "p95_abs_m_s": 1.060118113117933,
+              "bias_m_s": 0.034461400649045106
+            },
+            "moving": {
+              "samples": 5094,
+              "mae_m_s": 0.5961967651179118,
+              "rmse_m_s": 0.8924873520462465,
+              "p95_abs_m_s": 1.7513557058217903,
+              "bias_m_s": -0.052304691470627614
+            },
+            "stopped": {
+              "samples": 17375,
+              "mae_m_s": 0.059061554303763725,
+              "rmse_m_s": 0.24670547541723617,
+              "p95_abs_m_s": 0.17189042104112143,
+              "bias_m_s": 0.05894402469969866
+            },
+            "accelerating": {
+              "samples": 1835,
+              "mae_m_s": 0.8863464231042205,
+              "rmse_m_s": 1.0578354429913142,
+              "p95_abs_m_s": 1.8829534711906175,
+              "bias_m_s": -0.6489868304715586
+            },
+            "braking": {
+              "samples": 1179,
+              "mae_m_s": 0.9372539804293326,
+              "rmse_m_s": 1.3943769107265003,
+              "p95_abs_m_s": 3.3099405558122155,
+              "bias_m_s": 0.7989055787313936
+            },
+            "turning": {
+              "samples": 276,
+              "mae_m_s": 0.3168612240766905,
+              "rmse_m_s": 0.6443726852368727,
+              "p95_abs_m_s": 1.184703873167217,
+              "bias_m_s": 0.08403221648489491
+            }
+          },
+          "stopped_adjacent_speed_delta_rms_m_s": 0.09878274526831596,
+          "stopped_adjacent_pairs": 17316,
+          "estimator_update_ms": {
+            "mean": 1.656253170222044,
+            "p95": 4.103716975077987
+          }
+        },
+        "kalman": {
+          "overall": {
+            "frames": 600,
+            "frames_without_truth": [],
+            "vehicles_in_view": 56,
+            "visible_vehicle_frames": 23089,
+            "matched_vehicle_frames": 22786,
+            "valid_speed_samples": 22548,
+            "tracking_coverage": 0.9868768677725324,
+            "speed_coverage": 0.9765689289271947,
+            "unmatched_visual_track_samples": 0,
+            "visual_track_samples": 22786,
+            "track_to_actor_switches": 0,
+            "vehicle_track_fragmentations": 0,
+            "current": {
+              "samples": 22548,
+              "mae_m_s": 0.17643111357214922,
+              "rmse_m_s": 0.4598242652874341,
+              "p95_abs_m_s": 1.0007739420598405,
+              "bias_m_s": 0.036616810160130256
+            },
+            "window": {
+              "samples": 0,
+              "mae_m_s": null,
+              "rmse_m_s": null,
+              "p95_abs_m_s": null,
+              "bias_m_s": null
+            },
+            "moving_current": {
+              "samples": 5094,
+              "mae_m_s": 0.5656990416723544,
+              "rmse_m_s": 0.8469853074275129,
+              "p95_abs_m_s": 1.6763651974595795,
+              "bias_m_s": -0.04019882514415024
+            },
+            "stopped_current": {
+              "samples": 17375,
+              "mae_m_s": 0.058330558622551175,
+              "rmse_m_s": 0.2337745604420595,
+              "p95_abs_m_s": 0.17543047190247024,
+              "bias_m_s": 0.05822979013520082
+            }
+          },
+          "paired_current": {
+            "all": {
+              "samples": 22548,
+              "mae_m_s": 0.17643111357214922,
+              "rmse_m_s": 0.459824265287434,
+              "p95_abs_m_s": 1.0007739420598405,
+              "bias_m_s": 0.036616810160130256
+            },
+            "moving": {
+              "samples": 5094,
+              "mae_m_s": 0.5656990416723544,
+              "rmse_m_s": 0.8469853074275129,
+              "p95_abs_m_s": 1.6763651974595795,
+              "bias_m_s": -0.04019882514415024
+            },
+            "stopped": {
+              "samples": 17375,
+              "mae_m_s": 0.058330558622551175,
+              "rmse_m_s": 0.2337745604420595,
+              "p95_abs_m_s": 0.17543047190247024,
+              "bias_m_s": 0.05822979013520082
+            },
+            "accelerating": {
+              "samples": 1835,
+              "mae_m_s": 0.8343831688705433,
+              "rmse_m_s": 0.9970080068496321,
+              "p95_abs_m_s": 1.7820487531815827,
+              "bias_m_s": -0.6046153588888385
+            },
+            "braking": {
+              "samples": 1179,
+              "mae_m_s": 0.9011007394573461,
+              "rmse_m_s": 1.3381777845317269,
+              "p95_abs_m_s": 3.1363315216602405,
+              "bias_m_s": 0.7733768089652991
+            },
+            "turning": {
+              "samples": 276,
+              "mae_m_s": 0.3069973660305496,
+              "rmse_m_s": 0.6158027424177914,
+              "p95_abs_m_s": 1.1065872173407156,
+              "bias_m_s": 0.0956545311351786
+            }
+          },
+          "stopped_adjacent_speed_delta_rms_m_s": 0.09234193210132037,
+          "stopped_adjacent_pairs": 17316,
+          "estimator_update_ms": {
+            "mean": 2.721424840080241,
+            "p95": 5.9362039202824235
+          }
+        }
+      }
+    },
+    "seed550": {
+      "capture": "artifacts/hover-live50-final-20261015",
+      "source": "artifacts/hover-turn-fix-20261015/seed550-final",
+      "config": {
+        "position_std_m": 0.2,
+        "acceleration_std_m_s2": 4.0
+      },
+      "paired_valid_samples": 22121,
+      "scope": "Fixed boxes/IDs, source timestamps, no truth in estimators. Historical validation, not new online FPS.",
+      "subset_definitions": {
+        "moving": "truth speed >=1 m/s",
+        "stopped": "truth speed <0.2 m/s",
+        "accelerating": "truth speed derivative >1 m/s^2",
+        "braking": "< -1 m/s^2",
+        "turning": "both truth speeds >=1 m/s and heading rate >10 deg/s; dt <=0.25 s"
+      },
+      "methods": {
+        "regression": {
+          "overall": {
+            "frames": 600,
+            "frames_without_truth": [],
+            "vehicles_in_view": 56,
+            "visible_vehicle_frames": 23043,
+            "matched_vehicle_frames": 22355,
+            "valid_speed_samples": 22121,
+            "tracking_coverage": 0.9701427765481925,
+            "speed_coverage": 0.9599878488044091,
+            "unmatched_visual_track_samples": 0,
+            "visual_track_samples": 22355,
+            "track_to_actor_switches": 0,
+            "vehicle_track_fragmentations": 0,
+            "current": {
+              "samples": 22121,
+              "mae_m_s": 0.17092478463483837,
+              "rmse_m_s": 0.4747320656555929,
+              "p95_abs_m_s": 1.079315113353113,
+              "bias_m_s": 0.018472853506704683
+            },
+            "window": {
+              "samples": 22121,
+              "mae_m_s": 0.04722753329649086,
+              "rmse_m_s": 0.11514692650661844,
+              "p95_abs_m_s": 0.20235464409674048,
+              "bias_m_s": 0.024309649647193562
+            },
+            "moving_current": {
+              "samples": 5214,
+              "mae_m_s": 0.5717702690111501,
+              "rmse_m_s": 0.8573973599684496,
+              "p95_abs_m_s": 1.7294882989711757,
+              "bias_m_s": -0.062409337562714454
+            },
+            "stopped_current": {
+              "samples": 16815,
+              "mae_m_s": 0.04033275379110274,
+              "rmse_m_s": 0.22628642545089395,
+              "p95_abs_m_s": 0.07263313545146553,
+              "bias_m_s": 0.04022229035797005
+            }
+          },
+          "paired_current": {
+            "all": {
+              "samples": 22121,
+              "mae_m_s": 0.17092478463483837,
+              "rmse_m_s": 0.4747320656555929,
+              "p95_abs_m_s": 1.079315113353113,
+              "bias_m_s": 0.018472853506704683
+            },
+            "moving": {
+              "samples": 5214,
+              "mae_m_s": 0.5717702690111501,
+              "rmse_m_s": 0.8573973599684496,
+              "p95_abs_m_s": 1.7294882989711757,
+              "bias_m_s": -0.06240933756271446
+            },
+            "stopped": {
+              "samples": 16815,
+              "mae_m_s": 0.040332753791102745,
+              "rmse_m_s": 0.22628642545089395,
+              "p95_abs_m_s": 0.07263313545146553,
+              "bias_m_s": 0.04022229035797005
+            },
+            "accelerating": {
+              "samples": 1764,
+              "mae_m_s": 0.9138803630375045,
+              "rmse_m_s": 1.0775303917242491,
+              "p95_abs_m_s": 1.8460915620760858,
+              "bias_m_s": -0.7014966788817808
+            },
+            "braking": {
+              "samples": 1159,
+              "mae_m_s": 0.9285759470579921,
+              "rmse_m_s": 1.3694864957286565,
+              "p95_abs_m_s": 3.1990118975669635,
+              "bias_m_s": 0.7941039727805327
+            },
+            "turning": {
+              "samples": 259,
+              "mae_m_s": 0.26894512158238376,
+              "rmse_m_s": 0.5226746872358841,
+              "p95_abs_m_s": 1.2220556186850977,
+              "bias_m_s": 0.07866978785224626
+            }
+          },
+          "stopped_adjacent_speed_delta_rms_m_s": 0.0763409725480622,
+          "stopped_adjacent_pairs": 16756,
+          "estimator_update_ms": {
+            "mean": 3.2825653883628547,
+            "p95": 4.373602871783078
+          }
+        },
+        "kalman": {
+          "overall": {
+            "frames": 600,
+            "frames_without_truth": [],
+            "vehicles_in_view": 56,
+            "visible_vehicle_frames": 23043,
+            "matched_vehicle_frames": 22355,
+            "valid_speed_samples": 22121,
+            "tracking_coverage": 0.9701427765481925,
+            "speed_coverage": 0.9599878488044091,
+            "unmatched_visual_track_samples": 0,
+            "visual_track_samples": 22355,
+            "track_to_actor_switches": 0,
+            "vehicle_track_fragmentations": 0,
+            "current": {
+              "samples": 22121,
+              "mae_m_s": 0.16332663014471757,
+              "rmse_m_s": 0.4482986115103896,
+              "p95_abs_m_s": 1.0166960605623476,
+              "bias_m_s": 0.022272362526897113
+            },
+            "window": {
+              "samples": 0,
+              "mae_m_s": null,
+              "rmse_m_s": null,
+              "p95_abs_m_s": null,
+              "bias_m_s": null
+            },
+            "moving_current": {
+              "samples": 5214,
+              "mae_m_s": 0.5373200942691072,
+              "rmse_m_s": 0.808229967732761,
+              "p95_abs_m_s": 1.5999949686252553,
+              "bias_m_s": -0.048846187229281184
+            },
+            "stopped_current": {
+              "samples": 16815,
+              "mae_m_s": 0.04125244737400992,
+              "rmse_m_s": 0.21391336269980854,
+              "p95_abs_m_s": 0.09146866190217084,
+              "bias_m_s": 0.04115512951682054
+            }
+          },
+          "paired_current": {
+            "all": {
+              "samples": 22121,
+              "mae_m_s": 0.16332663014471757,
+              "rmse_m_s": 0.4482986115103896,
+              "p95_abs_m_s": 1.0166960605623476,
+              "bias_m_s": 0.022272362526897113
+            },
+            "moving": {
+              "samples": 5214,
+              "mae_m_s": 0.5373200942691072,
+              "rmse_m_s": 0.808229967732761,
+              "p95_abs_m_s": 1.5999949686252553,
+              "bias_m_s": -0.04884618722928119
+            },
+            "stopped": {
+              "samples": 16815,
+              "mae_m_s": 0.04125244737400992,
+              "rmse_m_s": 0.21391336269980854,
+              "p95_abs_m_s": 0.09146866190217084,
+              "bias_m_s": 0.04115512951682054
+            },
+            "accelerating": {
+              "samples": 1764,
+              "mae_m_s": 0.85548924780414,
+              "rmse_m_s": 1.0104800361038355,
+              "p95_abs_m_s": 1.7617867442124737,
+              "bias_m_s": -0.6527763257714877
+            },
+            "braking": {
+              "samples": 1159,
+              "mae_m_s": 0.8849668156697482,
+              "rmse_m_s": 1.306804646685889,
+              "p95_abs_m_s": 3.0848201346661046,
+              "bias_m_s": 0.7688701646663977
+            },
+            "turning": {
+              "samples": 259,
+              "mae_m_s": 0.2478019203983199,
+              "rmse_m_s": 0.48149036901322506,
+              "p95_abs_m_s": 1.1520832181156158,
+              "bias_m_s": 0.08720461469664567
+            }
+          },
+          "stopped_adjacent_speed_delta_rms_m_s": 0.0706220042448905,
+          "stopped_adjacent_pairs": 16756,
+          "estimator_update_ms": {
+            "mean": 4.407096259916822,
+            "p95": 6.139290495775639
+          }
+        }
+      }
+    }
+  }
+}

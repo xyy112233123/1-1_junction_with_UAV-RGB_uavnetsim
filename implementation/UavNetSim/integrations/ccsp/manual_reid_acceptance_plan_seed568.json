@@ -1,0 +1,20 @@
+{
+  "seconds": 300,
+  "cars": 50,
+  "seed": 568,
+  "manual_speed_m_s": 3,
+  "vertical_speed_m_s": 1.5,
+  "horizontal_range_m": 50,
+  "height_change_m": 25,
+  "altitude_m": 100,
+  "estimator": "kalman",
+  "flight_profile": "manual",
+  "max_tilt_deg": 20,
+  "scope": "Fresh online 50-car 300-second manual GUI acceptance with all 49 inherited and manual gates fixed before capture; require zero cross-vehicle ID switches and zero fragments.",
+  "acceptance_sha256": "7672273d0217e6c6902f29bbc09bb5625899f26eabe8f075813674dfb8951fce",
+  "input_script_sha256": "f2fde3d22516e5e17dbbd590864f7cf49f7ab94ba7ebe39d00fb7a86db124416",
+  "manual_source_sha256": "6c132c31c9a7c3db62da75ac3e4bcc10a6bde6bd350aa8e6b276abfbcabdaba1",
+  "capture_source_sha256": "e9cb1a7cb051e959dbb25b66e1be501bfcf989b1f376d40b260b534f86d96e3d",
+  "tracking_source_sha256": "370344078c8d678b62172342e6714416ad92549db456f3baf7d9c91cb48fc34d",
+  "evaluator_sha256": "061352a38377a95023786141bf3a3b6841767668b524f991271b042fdbabf64c"
+}

@@ -1,0 +1,22 @@
+{
+  "network_sha": "b42d97f7db3872cdcdf04c075f53c5cb3a8c356ecd8e3842afe117efdbd0be83",
+  "states": {
+    "0": "GGrrGGrr",
+    "1": "rrGGrrGG"
+  },
+  "native": "/ssd/xyy/for_sumo/outputs/cav_ppo/three_in_two_out_exp_20261206_05/ssm_fix_01/sumo_src/bin/sumo",
+  "native_sha": "7b39fe78f8d117ccceeae4a527ddec3d00d306fc9fb155eb0d982a085e6da744",
+  "netconvert_sha": "9dad4a5ace6ca7cfe14aad097cb4e9b507f8a7e9f228aa6f7aa76b93b63b80d0",
+  "source": "copied original TrafficLightGridNetwork",
+  "node_mapping": [
+    [
+      "center0",
+      [
+        "bot0_0",
+        "right0_0",
+        "top0_1",
+        "left1_0"
+      ]
+    ]
+  ]
+}
